@@ -1,0 +1,64 @@
+# front-ent-parent
+## 介绍
+企业框架前台工程组
+
+## 分支说明
+```
+
+```
+
+## 版本历史
+```
+
+1.1    2024-10-02    对vue内资源和路径进行调整，增加vben资源
+1.0    2024-09-10    初始化版本
+
+```
+
+
+### 子包简介
+1. front-ent-vue: 2.0, 基于VUE3的WEB端管理平台.
+2. front-ent-work-vben: 2.0, 基于VBEN框架的VUE3的WEB端管理平台.
+3. front-ent-mobile: 2.0, 基于uniapp的移动端应用.
+
+
+## 技术路径
+### 软件架构
+```
+node + vue3 + TS
+```
+### 安装教程
+1. npm install --registry=https://registry.npmmirror.com
+2. npm run dev
+
+### 使用说明
+1. 通过依赖使用
+```
+
+```
+2. 直接拷贝打包后的jar包
+
+## 参与贡献
+1.  Fork 本仓库
+2.  新建 Feat_1.0.0 分支
+3.  提交代码
+```
+git config user.name linlaninfo
+git config user.email linlanio@qq.com
+git config --base --list
+git config --list
+```
+4. 新建 Pull Request
+5. 创建和提交tag
+```
+创建
+git tag -a v1.0.0 -m "create new tag v1.0.0"
+查看
+git tag
+提交
+git push origin --tags
+删除
+git tag -d v1.0.0
+
+```
+6. 其他
