@@ -7,11 +7,6 @@
 			<a-form class="autoee-detail-page" ref="detailFormRef" name="detailFormObj" :model="detailFormObj.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
 				<a-row :gutter="24">
 					<a-col span="12">
-						<a-form-item name="configName" label="参数名称">
-							<span>{{ detailFormObj.data.configName }}</span>
-						</a-form-item>
-					</a-col>
-					<a-col span="12">
 						<a-form-item name="configKey" label="参数键名">
 							<span>{{ detailFormObj.data.configKey }}</span>
 						</a-form-item>
@@ -19,11 +14,6 @@
 					<a-col span="12">
 						<a-form-item name="configValue" label="参数键值">
 							<span>{{ detailFormObj.data.configValue }}</span>
-						</a-form-item>
-					</a-col>
-					<a-col span="12">
-						<a-form-item name="configType" label="系统内置">
-							<span>{{ AutoeeUtil.getDictLabelByKey(detailFormObj.data.configType, fatherPageDataObj.sysYesNoDict) }}</span>
 						</a-form-item>
 					</a-col>
 					<a-col span="12">

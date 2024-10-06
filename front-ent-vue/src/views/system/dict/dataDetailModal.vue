@@ -81,7 +81,7 @@ const dataDetailFormRef = ref();
 const dataDetailForm = reactive({ data: {} });
 // 打开详细窗口
 const openModal = (record) => {
-  getData(record.dictCode).then((response) => {
+  getData(record.dictId).then((response) => {
     dataDetailForm.data = response.data;
     pageData.visible = true;
   });

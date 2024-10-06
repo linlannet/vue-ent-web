@@ -1,5 +1,5 @@
 {
-  "name": "autoee-ui",
+  "name": "front-ent-vue",
   "version": "0.0.0",
   "scripts": {
     "dev": "vite --mode dev",

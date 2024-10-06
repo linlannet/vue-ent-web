@@ -304,6 +304,24 @@ const AutoeeUtil = {
 			tableObj.loading = false;
 		});
 	},
+
+    // 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
+    getTableDataByQueryFuncNew: function(queryFunc, tableObj) {
+        tableObj.loading = true;
+        queryFunc.then((res) => {
+            // console.log("getTableDataByQueryFunc: res=" + JSON.stringify(res))
+            // 获取列表记录数，分页对象不一致，调整返回信息对应的字段
+            tableObj.total = res.data.totalCount;
+            // 获取列表数据
+            if (res.data.list) {
+                tableObj.dataSource = res.data.list;
+            } else if (res.data.page) {
+                tableObj.dataSource = res.data.list;
+            }
+            tableObj.loading = false;
+        });
+    },
+
 	// 转为树形结构：调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
 	getTableTreeByQueryFunc: function(queryFunc, tableObj, treeId) {
 		tableObj.loading = true;
@@ -341,6 +359,7 @@ const AutoeeUtil = {
 			},
 		};
 	},
+
 	getTablePagination: function(table) {
 		return {
 			total: table.total,
@@ -478,7 +497,7 @@ const AutoeeUtil = {
 				Authorization: 'Bearer ' + getToken()
 			},
 		}).then(async (res) => {
-			const isLogin = await blobValidate(res.data);
+			const isLogin = await blobValidate(res.data.data);
 			if (isLogin) {
 				const blob = new Blob([res.data], {
 					type: 'application/zip'
@@ -508,6 +527,7 @@ const AutoeeUtil = {
 			.then(async (response) => { // 同步请求
 				// console.log('response=' + JSON.stringify(response));
 				const isLogin = await blobValidate(response);
+                debugger
 				if (isLogin) {
 					const blob = new Blob([response]);
 					saveAs(blob, fileName);

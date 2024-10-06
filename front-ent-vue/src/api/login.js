@@ -46,7 +46,7 @@ export function logout() {
 // 获取验证码
 export function getVerifyCodeImg() {
   return request({
-    url: "/captchaImage",
+    url: "/api/open/captcha/get",
     method: "get",
     timeout: 20000,
   });

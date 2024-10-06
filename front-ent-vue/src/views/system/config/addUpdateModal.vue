@@ -4,11 +4,6 @@
 			<a-form ref="addUpdateFormRef" name="addUpdateFormObj" :model="addUpdateFormObj.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
 				<a-row :gutter="24">
 					<a-col span="12">
-                        <a-form-item name="configName" label="参数名称" :rules="[{required: false}]">
-						    <a-input v-model:value="addUpdateFormObj.data.configName" :maxlength="100" placeholder="请填写参数名称"></a-input>
-					    </a-form-item>
-					</a-col>
-					<a-col span="12">
                         <a-form-item name="configKey" label="参数键名" :rules="[{required: false}]">
 						    <a-input v-model:value="addUpdateFormObj.data.configKey" :maxlength="100" placeholder="请填写参数键名"></a-input>
 					    </a-form-item>
@@ -16,11 +11,6 @@
 					<a-col span="12">
                         <a-form-item name="configValue" label="参数键值" :rules="[{required: false}]">
 						    <a-textarea v-model:value="addUpdateFormObj.data.configValue" :maxlength="500" :rows="3" placeholder="请填写参数键值"/>
-					    </a-form-item>
-					</a-col>
-					<a-col span="12">
-                        <a-form-item name="configType" label="系统内置" :rules="[{required: false}]">
-						    <a-select v-model:value="addUpdateFormObj.data.configType" :options="fatherPageDataObj.sysYesNoDict" placeholder="请选择系统内置"></a-select>
 					    </a-form-item>
 					</a-col>
 					<a-col span="12">

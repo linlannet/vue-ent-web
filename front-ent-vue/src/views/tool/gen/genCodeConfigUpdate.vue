@@ -147,7 +147,7 @@
 									style="width: 100%"> </a-select>
 							</template>
 							<template v-else-if="column.key === 'dictType'">
-								<a-select v-model:value="record.dictType" :options="pageDataObj.optionselectDict"
+								<a-select v-model:value="record.dictType" :options="pageDataObj.optionSelectDict"
 									style="width: 100%"> </a-select>
 							</template>
 							<template v-else-if="column.key === 'operateCol'">
@@ -183,7 +183,7 @@
 		message
 	} from 'ant-design-vue';
 	import {
-		optionselect as getDictOptionselect
+		optionSelect as getDictOptionSelect
 	} from '@/api/system/dict/type';
 	import {
 		listMenu as getMenuTreeselect
@@ -198,7 +198,7 @@
 	// 当前页面使用的数据
 	const pageDataObj = reactive({
 		visible: false,
-		optionselectDict: [],
+		optionSelectDict: [],
 		javaTypeDict: [],
 		queryTypeDict: [],
 		htmlTypeDict: [],
@@ -343,10 +343,10 @@
 		// { label: '树表（增删改查）', value: 'tree' },
 	];
 	// 查询所有代码表列表
-	getDictOptionselect().then((response) => {
+	getDictOptionSelect().then((response) => {
 		for (let d of response.data) {
 			if (d) {
-				pageDataObj.optionselectDict.push({
+				pageDataObj.optionSelectDict.push({
 					value: d.dictType,
 					label: d.dictName
 				});

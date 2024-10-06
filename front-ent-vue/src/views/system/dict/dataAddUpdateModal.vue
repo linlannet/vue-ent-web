@@ -120,7 +120,7 @@
 	const openUpdateModal = (record) => {
 		pageData.operateType = 'update';
 		pageData.title = '修改';
-		getData(record.dictCode).then((response) => {
+		getData(record.dictId).then((response) => {
 			dataAddUpdateForm.data = response.data;
 			pageData.visible = true;
 		});

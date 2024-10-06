@@ -136,7 +136,7 @@
 							</a-row>
 						</a-form>
 
-						<a-table rowKey="dictCode" :columns="dataTableData.columns"
+						<a-table rowKey="dictId" :columns="dataTableData.columns"
 							:data-source="dataTableData.dataSource" :loading="dataTableData.loading"
 							:pagination="dataTablePagination" @change="dataTableHandChangePage"
 							:row-selection="{ selectedRowKeys: dataTableData.selectedRowKeys, onChange: onDataTableSelectChange }"
