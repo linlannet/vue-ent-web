@@ -38,8 +38,8 @@
             </a-form-item>
           </a-col>
           <a-col :span="12">
-            <a-form-item name="phonenumber" label="手机号码">
-              <span>{{ userDetailForm.data.phonenumber }}</span>
+            <a-form-item name="mobile" label="手机号码">
+              <span>{{ userDetailForm.data.mobile }}</span>
             </a-form-item>
           </a-col>
           <a-col :span="12">

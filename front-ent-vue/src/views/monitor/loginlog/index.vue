@@ -53,9 +53,9 @@
 			</a-row>
 			<a-row :gutter="24" class="autoee-button-row">
 				<a-col :span="12" style="text-align: left">
-					<!-- <a-button type="primary" @click="openAddModal()" v-hasPermi="['monitor:logininfor:add']"><AutoeeIcon icon="plus-outlined" />新增</a-button>
-          <a-button type="primary" danger @click="clickDelete()" :disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['monitor:logininfor:remove']"><AutoeeIcon icon="delete-outlined" />删除</a-button> -->
-					<a-button type="primary" @click="clickExport()" v-hasPermi="['monitor:logininfor:export']">
+					<!-- <a-button type="primary" @click="openAddModal()" v-hasPermi="['monitor:loginlog:add']"><AutoeeIcon icon="plus-outlined" />新增</a-button>
+          <a-button type="primary" danger @click="clickDelete()" :disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['monitor:loginlog:remove']"><AutoeeIcon icon="delete-outlined" />删除</a-button> -->
+					<a-button type="primary" @click="clickExport()" v-hasPermi="['monitor:loginlog:export']">
 						<AutoeeIcon icon="export-outlined" />导出
 					</a-button>
 				</a-col>
@@ -83,11 +83,11 @@
 						{{ AutoeeUtil.getDictLabelByKey(record.status , pageDataObj.sysCommonStatusDict) }}
 					</span>
 				</template>
-				<template v-else-if="column.key === 'logininforTableOperateCol'">
+				<template v-else-if="column.key === 'loginlogTableOperateCol'">
 					<span>
 						<a @click="openDetailModal(record)"> 查看 </a>
-						<!--   <a-divider type="vertical" v-hasPermi="['monitor:logininfor:edit']"/>
-            <a @click="openUpdateModal(record)"  v-hasPermi="['monitor:logininfor:edit']"> 修改 </a> -->
+						<!--   <a-divider type="vertical" v-hasPermi="['monitor:loginlog:edit']"/>
+            <a @click="openUpdateModal(record)"  v-hasPermi="['monitor:loginlog:edit']"> 修改 </a> -->
 					</span>
 				</template>
 			</template>
@@ -100,11 +100,11 @@
 	</div>
 </template>
 
-<script setup name="Logininfor">
+<script setup name="Loginlog">
 	import {
 		list,
-		delLogininfor
-	} from "@/api/monitor/logininfor";
+		delLoginlog
+	} from "@/api/monitor/loginlog";
 	// import AddUpdateModal from './addUpdateModal.vue';
 	import DetailModal from './detailModal.vue';
 	import {
@@ -214,7 +214,7 @@
 			},
 			{
 				title: '操作',
-				key: 'logininforTableOperateCol',
+				key: 'loginlogTableOperateCol',
 				width: 100,
 			},
 		],
@@ -264,7 +264,7 @@
 	// 点击删除
 	const clickDelete = () => {
 		AutoeeUtil.confirmDeleteSelectedData(() => {
-			delLogininfor(tableObj.selectedRowKeys).then((res) => {
+			delLoginlog(tableObj.selectedRowKeys).then((res) => {
 				AutoeeUtil.messageSuccess('删除操作成功。');
 				queryTableData();
 			});
@@ -273,7 +273,7 @@
 
 	// 点击导出
 	const clickExport = () => {
-		let exportUrl = 'monitor/logininfor/export';
+		let exportUrl = 'monitor/loginlog/export';
 		let moduleName = "登陆日志";
 		let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
 		AutoeeUtil.download(exportUrl, queryFormObj.data, exportFileName);

@@ -1,65 +1,64 @@
-# AutoEE-快速开发平台：前端框架
+# front-ent-parent
+## 介绍
+企业框架前台工程组
 
-## 平台简介
+## 分支说明
+```
 
-- 基于 vue3 + CompositionAPI + vite + ant-design-vue3 实现的管理平台前端框架。
-- 使用各组件的最新版本，融合新技术，代码简单易懂，组件拆分清晰，不做过度封装，符合常规开发模式，自动代码生成，修改简单高效，运行速度快。
-- 使用Vue3的< script setup >语法糖，代码结构清晰，代码量大幅减少，真香！！！
-- 界面简洁美观，使用 Ant Design of Vue 最新 3.x 版本，原汁原味，清晰明了，操作方便。
-- 后端直接对接 RuoYi-Vue。[访问 RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue)
+```
 
-## 已完成功能
+## 版本历史
+```
+1.2    2024-10-07    结合system包资源整合和优化相关代码
+1.1    2024-10-02    对vue内资源和路径进行调整，增加vben资源
+1.0    2024-09-10    初始化版本
 
-- 系统管理
-  - 用户管理
-  - 角色管理
-  - 菜单管理
-  - 部门管理
-  - 岗位管理
-  - 字典管理
-  - 参数设置
-  - 日志管理
-    - 操作日志
-    - 登录日志
-- 系统监控
-  - 定时任务
-- 系统工具
-  - 代码生成
+```
 
-## 使用方法
 
-1. 启动前端 autoee-ui 工程
-   - (1)下载 autoee-ui 工程到本地
-   - (2)执行 npm install
-   - (3)执行 npm run dev
-2. 启动后端 RuoYi-Vue 工程
-   - (1)下载 RuoYi-Vue 工程到本地
-   - (2)将前端 autoee-ui 工程目录 src\javaFiles\template\vm\vue\下的如下文件覆盖到后端 RuoYi-Vue 工程目录 ruoyi-generator/src/main/resources/vm/vue 中
-     - index.vue.vm
-     - addUpdateModal.vue.vm
-     - detailModal.vue.vm
-   - (3)将前端 autoee-ui 工程目录 src\javaFiles\下的如下文件覆盖到后端 RuoYi-Vue 工程中
-     - GenTableService.java
-     - VelocityUtils.java
-   - (4)[可选]将前端 autoee-ui 工程目录 src\sqlFiles\下的如下文件导入到数据库中
-     - 1.向表 gen_table 中插入数据.sql
-     - 2.向表 gen_table_column 中插入数据.sql
-   - (5)启动 RuoYi-Vue 工程
-3. 访问 http://localhost:8090/
+### 子包简介
+1. front-ent-vue: 2.0, 基于VUE3的WEB端管理平台.
+2. front-ent-work-vben: 2.0, 基于VBEN框架的VUE3的WEB端管理平台.
+3. front-ent-mobile: 2.0, 基于uniapp的移动端应用.
 
-## 如果 AutoEE 对您有帮助，请我喝杯咖啡吧！
 
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/styles/loginPage/admireQRcode.jpg" width=30% />
+## 技术路径
+### 软件架构
+```
+node + vue3 + TS
+```
+### 安装教程
+1. npm install --registry=https://registry.npmmirror.com
+2. npm run dev
 
-## 平台界面图片
+### 使用说明
+1. 通过依赖使用
+```
 
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E7%99%BB%E9%99%86%E9%A1%B5%E9%9D%A2.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86-2.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86-3.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E8%8F%9C%E5%8D%95%E7%AE%A1%E7%90%86-1.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E8%8F%9C%E5%8D%95%E7%AE%A1%E7%90%86-2.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90-1.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90-2.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90-3.png"  />
-<img src="https://gitee.com/Double_AutoEE/AutoEE/raw/master/autoee-ui/src/assets/images/autoee/genCodeReview.png"  />
+```
+2. 直接拷贝打包后的jar包
+
+## 参与贡献
+1.  Fork 本仓库
+2.  新建 Feat_1.0.0 分支
+3.  提交代码
+```
+git config user.name linlaninfo
+git config user.email linlanio@qq.com
+git config --base --list
+git config --list
+```
+4. 新建 Pull Request
+5. 创建和提交tag
+```
+创建
+git tag -a v1.0.0 -m "create new tag v1.0.0"
+查看
+git tag
+提交
+git push origin --tags
+删除
+git tag -d v1.0.0
+
+```
+6. 其他

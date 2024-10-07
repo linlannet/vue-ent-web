@@ -58,7 +58,7 @@ export const AutoeeIcon = (props) => {
     if (iconName === 'log') {
       iconName = 'snippets-outlined';
     }
-    if (iconName === 'logininfor') {
+    if (iconName === 'loginlog') {
       iconName = 'contacts-outlined';
     }
     if (iconName === 'job') {

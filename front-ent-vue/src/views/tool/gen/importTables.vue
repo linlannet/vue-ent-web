@@ -149,7 +149,7 @@
 
 	// 查询列表数据
 	const queryTableData = () => {
-		// 调用后端列表查询方法，通过返回结果设置operlogTableObj.total，operlogTableObj.dataSource，operlogTableObj.loading
+		// 调用后端列表查询方法，通过返回结果设置commlogTableObj.total，commlogTableObj.dataSource，commlogTableObj.loading
 		AutoeeUtil.getTableDataByQueryFunc(listDbTable(queryFormObj.data), tableObj);
 	}
 

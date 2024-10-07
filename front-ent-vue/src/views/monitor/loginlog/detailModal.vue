@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-	// import { getLogininfor } from "@/api/monitor/logininfor";
+	// import { getLoginlog } from "@/api/monitor/loginlog";
 	import {
 		reactive,
 		ref
@@ -82,7 +82,7 @@
 	const openModal = (record) => {
 		detailFormObj.data = record;
 		pageDataObj.visible = true;
-		// getLogininfor(record.infoId).then((response) => {
+		// getLoginlog(record.infoId).then((response) => {
 		//   detailFormObj.data = response.data;
 		//   pageDataObj.visible = true;
 		// });

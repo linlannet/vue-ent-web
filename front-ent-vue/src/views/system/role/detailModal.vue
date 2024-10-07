@@ -97,7 +97,7 @@ const openModal = (record) => {
       pageData.menusDict = handleTree(response.data, 'menuId');
       pageData.menusDict.push({ menuId: 0, menuName: '无' });
       roleMenuTreeselect(record.roleId).then((response) => {
-        roleDetailForm.data.menuIds = response.checkedKeys;
+        roleDetailForm.data.menuIds = response.data.checkedKeys;
         pageData.defaultExpandAll = false;
         pageData.visible = true;
       });

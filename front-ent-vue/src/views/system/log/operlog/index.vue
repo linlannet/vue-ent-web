@@ -168,8 +168,8 @@ const userTableData = reactive({
     },
     {
       title: '手机号码',
-      dataIndex: 'phonenumber',
-      key: 'phonenumber',
+      dataIndex: 'mobile',
+      key: 'mobile',
     },
     // {
     //   title: '邮箱',

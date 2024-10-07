@@ -3,32 +3,32 @@ import request from '@/utils/request'
 // 查询操作日志列表
 export function list(query) {
   return request({
-    url: '/monitor/operlog/list',
+    url: '/monitor/commlog/list',
     method: 'get',
     params: query
   })
 }
 
 // 删除操作日志
-export function delOperlog(operId) {
+export function delCommlog(operId) {
   return request({
-    url: '/monitor/operlog/' + operId,
+    url: '/monitor/commlog/' + operId,
     method: 'delete'
   })
 }
 
 // 清空操作日志
-export function cleanOperlog() {
+export function cleanCommlog() {
   return request({
-    url: '/monitor/operlog/clean',
+    url: '/monitor/commlog/clean',
     method: 'delete'
   })
 }
 
 // 导出操作日志
-export function exportOperlog(query) {
+export function exportCommlog(query) {
   return request({
-    url: '/monitor/operlog/export',
+    url: '/monitor/commlog/export',
     method: 'get',
     params: query
   })

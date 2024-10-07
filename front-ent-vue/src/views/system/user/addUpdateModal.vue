@@ -35,8 +35,8 @@
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="phonenumber" label="手机号码">
-              <a-input-number v-model:value="userAddUpdateForm.data.phonenumber" :maxlength="11" placeholder="请填写手机号码"></a-input-number>
+            <a-form-item name="mobile" label="手机号码">
+              <a-input-number v-model:value="userAddUpdateForm.data.mobile" :maxlength="11" placeholder="请填写手机号码"></a-input-number>
             </a-form-item>
           </a-col>
           <a-col span="12">

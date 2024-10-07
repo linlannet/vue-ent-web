@@ -18,11 +18,6 @@
           </a-form-item>
       </a-col>
      <a-col span="8">
-          <a-form-item name="sex" label="用户性别">
-            <a-select v-model:value="queryFormObj.data.sex" :options="pageDataObj.sysUserSexDict" allowClear> </a-select>
-          </a-form-item>
-      </a-col>
-     <a-col span="8">
           <a-form-item name="status" label="帐号状态">
             <a-select v-model:value="queryFormObj.data.status" :options="pageDataObj.sysNormalDisableDict" allowClear> </a-select>
           </a-form-item>
@@ -189,13 +184,8 @@ const tableObj = reactive({
     },
     {
       title: '手机号码',
-      key: 'phonenumber',
-      dataIndex: 'phonenumber',
-    },
-    {
-      title: '用户性别',
-      key: 'sex',
-      dataIndex: 'sex',
+      key: 'mobile',
+      dataIndex: 'mobile',
     },
     {
       title: '帐号状态',

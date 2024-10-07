@@ -116,8 +116,8 @@ const openUpdateModal = (record, tablePage) => {
       // pageData.menusDict.push({ menuId: 0, menuName: '无' });
       roleMenuTreeselect(record.roleId).then((response) => {
         // roleAddUpdateForm.data.checkedMenuIds = response.data.checkedKeys;
-        roleAddUpdateForm.data.menuIds = response.checkedKeys;
-        initMenuCheckedKeys(pageData.menusDict, response.checkedKeys);
+        roleAddUpdateForm.data.menuIds = response.data.checkedKeys;
+        initMenuCheckedKeys(pageData.menusDict, response.data.checkedKeys);
         pageData.visible = true;
       });
     });
