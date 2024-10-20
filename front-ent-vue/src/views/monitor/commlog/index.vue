@@ -134,8 +134,8 @@
 	const queryFormRef = ref();
 	const queryCommlogForm = reactive({
 		data: {
-			pageNum: 1,
-			pageSize: 10,
+			page: 1,
+			limit: 10,
 			params: {}
 		}
 	});
@@ -143,8 +143,8 @@
 	// 重置查询Form
 	const resetCommlogQueryForm = () => {
 		queryCommlogForm.data = {
-			pageNum: 1,
-			pageSize: 10,
+			page: 1,
+			limit: 10,
 			params: {},
 		}
 		queryCommlogList()
@@ -236,7 +236,7 @@
 	queryCommlogList();
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
-	const commlogTablePagination = computed(() => AutoeeUtil.createTablePagination(commlogTableObj, queryCommlogForm));
+	const commlogTablePagination = computed(() => AutoeeUtil.createTablePaginationV2(commlogTableObj, queryCommlogForm));
 
 	// 手动翻页方法
 	const commlogTableHandChangePage = (page, filters, sorter) => {

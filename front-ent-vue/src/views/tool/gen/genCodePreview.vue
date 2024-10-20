@@ -36,7 +36,7 @@ const genBasicInfoForm = reactive({ visible: false, data: {} });
 const resetgenBasicInfoForm = () => {
   AutoeeUtil.resetFormFieldsToEmpty(genBasicInfoForm.data);
   // 值为数组时，特殊处理下
-  // genBasicInfoForm.data.postIds = [];
+  // genBasicInfoForm.data.positionIds = [];
   // genBasicInfoForm.data.roleIds = [];
 };
 

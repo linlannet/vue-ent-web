@@ -141,8 +141,8 @@ import moment from 'moment';
 	const queryFormRef = ref();
 	const queryFormObj = reactive({
 		data: {
-			pageNum: 1,
-			pageSize: 10,
+			page: 1,
+			limit: 10,
 			params: {},
 			orderByColumn: "update_time",
 			isAsc: "desc",
@@ -152,8 +152,8 @@ import moment from 'moment';
 	// 重置查询Form
 	const resetQueryForm = () => {
 		queryFormObj.data = {
-			pageNum: 1,
-			pageSize: 10,
+			page: 1,
+			limit: 10,
 			params: {},
 			orderByColumn: "update_time",
 			isAsc: "desc",
@@ -230,11 +230,11 @@ import moment from 'moment';
 	queryTableData();
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePagination(tableObj, queryFormObj));
+	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {
-		queryFormObj.data.pageSize = page.pageSize;
-		queryFormObj.data.pageNum = page.current;
+		queryFormObj.data.limit = page.limit;
+		queryFormObj.data.page = page.current;
 		queryTableData();
 	};
 
@@ -272,7 +272,7 @@ import moment from 'moment';
 				AutoeeUtil.messageSuccess('成功生成到自定义路径：' + record.genPath);
 			});
 		} else {
-			AutoeeUtil.zip('/tool/gen/batchGenCode?tables=' + tableNames, '表[' + tableNames + ']代码文件.zip');
+			AutoeeUtil.zip('/api/tool/gen/batchGenCode?tables=' + tableNames, '表[' + tableNames + ']代码文件.zip');
 		}
 	};
 

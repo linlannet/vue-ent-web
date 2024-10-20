@@ -184,10 +184,10 @@
 	} from 'ant-design-vue';
 	import {
 		optionSelect as getDictOptionSelect
-	} from '@/api/system/dict/type';
+	} from '@/api/admin/dict/type';
 	import {
 		listMenu as getMenuTreeselect
-	} from '@/api/system/menu';
+	} from '@/api/admin/menu';
 	import {
 		handleTree
 	} from '@/utils/ruoyi.js';

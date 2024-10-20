@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询操作日志列表
 export function list(query) {
   return request({
-    url: '/monitor/commlog/list',
+    url: '/api/monitor/commlog/list',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function list(query) {
 // 删除操作日志
 export function delCommlog(operId) {
   return request({
-    url: '/monitor/commlog/' + operId,
+    url: '/api/monitor/commlog/' + operId,
     method: 'delete'
   })
 }
@@ -20,7 +20,7 @@ export function delCommlog(operId) {
 // 清空操作日志
 export function cleanCommlog() {
   return request({
-    url: '/monitor/commlog/clean',
+    url: '/api/monitor/commlog/clean',
     method: 'delete'
   })
 }
@@ -28,7 +28,7 @@ export function cleanCommlog() {
 // 导出操作日志
 export function exportCommlog(query) {
   return request({
-    url: '/monitor/commlog/export',
+    url: '/api/monitor/commlog/export',
     method: 'get',
     params: query
   })

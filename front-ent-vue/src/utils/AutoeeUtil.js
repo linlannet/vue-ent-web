@@ -18,10 +18,10 @@ import {
 } from 'ant-design-vue';
 import {
 	getDicts as getDicts
-} from '@/api/system/dict/data';
+} from '@/api/admin/dict/data';
 import {
 	treeselect
-} from '@/api/system/dept';
+} from '@/api/admin/dept';
 import {
 	usePagination
 } from 'vue-request';
@@ -67,12 +67,12 @@ const AutoeeUtil = {
 			return key;
 		}
 	},
-	getPostNamesByPostIds: function(postIds, dict) {
+	getPostNamesByPostIds: function(positionIds, dict) {
 		let postNames = '';
 		for (let index = 0; index < dict.length; index++) {
 			const element = dict[index];
-			for (let i = 0; i < postIds.length; i++) {
-				if (element.value === postIds[i]) {
+			for (let i = 0; i < positionIds.length; i++) {
+				if (element.value === positionIds[i]) {
 					if (postNames === '') {
 						postNames = element.label;
 					} else {
@@ -294,7 +294,7 @@ const AutoeeUtil = {
 		queryFunc.then((res) => {
 			// console.log("getTableDataByQueryFunc: res=" + JSON.stringify(res))
 			// 获取列表记录数
-			tableObj.total = res.total;
+            tableObj.total = res.total;
 			// 获取列表数据
 			if (res.rows) {
 				tableObj.dataSource = res.rows;
@@ -306,16 +306,18 @@ const AutoeeUtil = {
 	},
 
     // 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-    getTableDataByQueryFuncNew: function(queryFunc, tableObj) {
+    getTableDataByQueryFuncV2: function(queryFunc, tableObj) {
         tableObj.loading = true;
         queryFunc.then((res) => {
             // console.log("getTableDataByQueryFunc: res=" + JSON.stringify(res))
-            // 获取列表记录数，分页对象不一致，调整返回信息对应的字段
-            tableObj.total = res.data.totalCount;
             // 获取列表数据
+            debugger
             if (res.data.list) {
+                // 获取列表记录数，分页对象不一致，调整返回信息对应的字段
+                tableObj.total = res.data.totalCount;
                 tableObj.dataSource = res.data.list;
             } else if (res.data.page) {
+                tableObj.total = 0;
                 tableObj.dataSource = res.data.list;
             }
             tableObj.loading = false;
@@ -338,6 +340,26 @@ const AutoeeUtil = {
 			tableObj.loading = false;
 		});
 	},
+
+    // 转为树形结构：调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
+    getTableTreeByQueryFuncV2: function(queryFunc, tableObj, treeId) {
+        tableObj.loading = true;
+        queryFunc.then((res) => {
+            // console.log("getTableDataByQueryFunc: res=" + JSON.stringify(res))
+            // 获取列表数据
+            if (res.data) {
+                // 获取列表记录数
+                tableObj.total = res.data.total;
+                tableObj.dataSource = handleTree(res.data, treeId);
+            } else{
+                // 获取列表记录数
+                tableObj.total = 0;
+                tableObj.dataSource = null;
+            }
+            tableObj.loading = false;
+        });
+    },
+
 	tableHandChangePage: function(tablePage, page, filters, sorter) {
 		tablePage.run({
 			results: page.pageSize,
@@ -347,10 +369,21 @@ const AutoeeUtil = {
 			...filters,
 		});
 	},
+
+    tableHandChangePageV2: function(tablePage, page, filters, sorter) {
+        tablePage.run({
+            results: page.limit,
+            page: page?.page,
+            sortField: sorter.field,
+            sortOrder: sorter.order,
+            ...filters,
+        });
+    },
+
 	// 获取翻页工具栏对象
 	createTablePagination: function(tableObj, queryForm) {
 		return {
-			total: tableObj.total,
+            total: tableObj.total,
 			current: queryForm.data.pageNum,
 			pageSize: queryForm.data.pageSize,
 			showSizeChanger: true,
@@ -359,6 +392,17 @@ const AutoeeUtil = {
 			},
 		};
 	},
+    createTablePaginationV2: function(tableObj, queryForm) {
+        return {
+            total: tableObj.total,
+            page: queryForm.data.page,
+            limit: queryForm.data.limit,
+            showSizeChanger: true,
+            showTotal: function(total, range) {
+                return `第${range[0]}-${range[1]}条，共${total}条`;
+            },
+        };
+    },
 
 	getTablePagination: function(table) {
 		return {
@@ -371,14 +415,27 @@ const AutoeeUtil = {
 			},
 		};
 	},
+
+    getTablePaginationV2: function(table) {
+        return {
+            total: table.total,
+            current: table.current.value,
+            pageSize: table.pageSize.value,
+            showSizeChanger: true,
+            showTotal: function(total, range) {
+                return `第${range[0]}-${range[1]}条，共${total}条`;
+            },
+        };
+    },
+
 	usePagination: function(queryListFun, tableData) {
 		return usePagination(queryListFun, {
 			formatResult: (res) => {
 				// 获取列表记录数
-				tableData.total = res.total;
+				tableData.total = res.data.totalCount;
 				// 获取列表数据
-				if (res.rows) {
-					tableData.dataSource = res.rows;
+				if (res.data.list) {
+					tableData.dataSource = res.data.list;
 				} else if (res.data) {
 					tableData.dataSource = res.data;
 				}
@@ -465,7 +522,7 @@ const AutoeeUtil = {
 		return `${range[0]}-${range[1]} of ${total} items`;
 	},
 	// oss(ossId) {
-	//   var url = baseURL + '/system/oss/download/' + ossId
+	//   var url = baseURL + '/api/config/oss/download/' + ossId
 	//   downloadLoadingInstance = Loading.service({ text: "正在下载数据，请稍候", spinner: "el-icon-loading", background: "rgba(0, 0, 0, 0.7)", })
 	//   axios({
 	//     method: 'get',
@@ -527,7 +584,6 @@ const AutoeeUtil = {
 			.then(async (response) => { // 同步请求
 				// console.log('response=' + JSON.stringify(response));
 				const isLogin = await blobValidate(response);
-                debugger
 				if (isLogin) {
 					const blob = new Blob([response]);
 					saveAs(blob, fileName);
@@ -563,7 +619,7 @@ const AutoeeUtil = {
 	// 			console.log('response=' + JSON.stringify(response));
 	// 			var name = response.msg;
 	// 			console.log('name=' + JSON.stringify(name));
-	// 			var url = baseURL + '/api/common/download?fileName=' + encodeURI(name) + '&delete=true';
+	// 			var url = baseURL + '/api/file/download?fileName=' + encodeURI(name) + '&delete=true';
 	// 			axios({
 	// 				method: 'get',
 	// 				url: url,

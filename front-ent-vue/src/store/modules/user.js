@@ -4,8 +4,8 @@ import { getToken, setToken, removeToken } from '/src/utils/auth';
 const user = {
   state: {
     token: getToken(),
-    name: '',
-    avatar: '',
+    username: '',
+    imagePath: '',
     roles: [],
     permissions: [],
   },
@@ -14,14 +14,14 @@ const user = {
     SET_TOKEN: (state, token) => {
       state.token = token;
     },
-    SET_NAME: (state, name) => {
-      state.name = name;
+    SET_USERNAME: (state, username) => {
+      state.name = username;
     },
     SET_NICKNAME: (state, nickName) => {
       state.nickName = nickName;
     },
-    SET_AVATAR: (state, avatar) => {
-      state.avatar = avatar;
+    SET_IMAGE_PATH: (state, imagePath) => {
+      state.imagePath = imagePath;
     },
     SET_ROLES: (state, roles) => {
       state.roles = roles;
@@ -60,8 +60,8 @@ const user = {
             // console.log('res=' + JSON.stringify(res));
             const user = res.data.user;
             // console.log('user=' + JSON.stringify(user));
-            const avatar = user.avatar;
-            // const avatar = user.avatar == "" ? require("/src/assets/images/profile.jpg") : user.avatar;
+            const imagePath = user.imagePath;
+            // const imagePath = user.imagePath == "" ? require("/src/assets/images/profile.jpg") : user.imagePath;
             if (res.data.roles && res.data.roles.length > 0) {
               // 验证返回的roles是否是一个非空数组
               commit('SET_ROLES', res.data.roles);
@@ -69,9 +69,9 @@ const user = {
             } else {
               commit('SET_ROLES', ['ROLE_DEFAULT']);
             }
-            commit('SET_NAME', user.userName);
+            commit('SET_USERNAME', user.username);
             commit('SET_NICKNAME', user.nickName);
-            commit('SET_AVATAR', avatar);
+            commit('SET_IMAGE_PATH', imagePath);
             resolve(res);
           })
           .catch((error) => {

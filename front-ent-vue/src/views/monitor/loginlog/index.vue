@@ -3,8 +3,8 @@
 		<a-form ref="queryFormObj.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
 			<a-row :gutter="24">
 				<a-col span="8">
-					<a-form-item name="userName" label="用户账号">
-						<a-input v-model:value="queryFormObj.data.userName" allowClear></a-input>
+					<a-form-item name="username" label="用户账号">
+						<a-input v-model:value="queryFormObj.data.username" allowClear></a-input>
 					</a-form-item>
 				</a-col>
 				<a-col span="8">
@@ -134,22 +134,18 @@
 	const queryFormRef = ref();
 	const queryFormObj = reactive({
 		data: {
-			pageNum: 1,
-			pageSize: 10,
+			page: 1,
+			limit: 10,
 			params: {},
-			//orderByColumn: "update_time",
-			//isAsc: "desc",
 		}
 	});
 
 	// 重置查询Form
 	const resetQueryForm = () => {
 		queryFormObj.data = {
-			pageNum: 1,
-			pageSize: 10,
+			page: 1,
+			limit: 10,
 			params: {},
-			//orderByColumn: "update_time",
-			//isAsc: "desc",
 		}
 		queryTableData();
 	};
@@ -174,8 +170,8 @@
 			},
 			{
 				title: '用户账号',
-				key: 'userName',
-				dataIndex: 'userName',
+				key: 'username',
+				dataIndex: 'username',
 			},
 			{
 				title: '登录IP地址',
@@ -223,19 +219,19 @@
 	// 查询列表数据方法
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFunc(list(queryFormObj.data), tableObj);
+		AutoeeUtil.getTableDataByQueryFuncV2(list(queryFormObj.data), tableObj);
 	}
 
 	// 初始化查询列表数据
 	queryTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePagination(tableObj, queryFormObj));
+	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
 
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {
-		queryFormObj.data.pageSize = page.pageSize;
-		queryFormObj.data.pageNum = page.current;
+		queryFormObj.data.limit = page.pageSize;
+		queryFormObj.data.page = page.current;
 		queryTableData();
 	};
 

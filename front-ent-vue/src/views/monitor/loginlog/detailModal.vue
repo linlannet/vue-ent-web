@@ -8,8 +8,8 @@
 				:labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
 				<a-row :gutter="24">
 					<a-col span="12">
-						<a-form-item name="userName" label="用户账号">
-							<span>{{ detailFormObj.data.userName }}</span>
+						<a-form-item name="username" label="用户账号">
+							<span>{{ detailFormObj.data.username }}</span>
 						</a-form-item>
 					</a-col>
 					<a-col span="12">
