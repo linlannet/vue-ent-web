@@ -336,11 +336,27 @@
 			value: 'editor'
 		},
 	];
-	pageDataObj.tplCategoryDict = [{
-			label: '单表（增删改查）',
-			value: 'crud'
-		},
-		// { label: '树表（增删改查）', value: 'tree' },
+	pageDataObj.tplCategoryDict = [
+      {
+        label: '单表（增删改查）',
+        value: 'crud'
+      },
+      {
+        label: '树表（增删改查）',
+        value: 'tree'
+      },
+      {
+        label: '主子表（增删改查）',
+        value: 'sub'
+      },
+      {
+        label: '前端自定义（单表）',
+        value: 'json'
+      },
+      {
+        label: '复杂业务（单表）',
+        value: 'vo'
+      },
 	];
 	// 查询所有代码表列表
 	getDictOptionSelect().then((response) => {
@@ -348,7 +364,7 @@
 			if (d) {
 				pageDataObj.optionSelectDict.push({
 					value: d.dictType,
-					label: d.dictName
+					label: d.dictLabel
 				});
 			}
 		}
@@ -366,7 +382,7 @@
 			// console.log("updateFormObj.data=" + JSON.stringify(updateFormObj.data))
 			console.log("updateFormObj.data.genPath=" + JSON.stringify(updateFormObj.data.genPath))
 			if(updateFormObj.data.genPath == "/"){
-				updateFormObj.data.genPath = "C:\\Users\\Fuxs\\Desktop"
+				updateFormObj.data.genPath = "C:\\Users\\ent\\Desktop"
 			}
 			tableData.dataSource = res.data.rows;
 		});

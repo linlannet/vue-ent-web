@@ -22,8 +22,8 @@
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="orderNum" label="显示顺序">
-              <span>{{ menuDetailForm.data.orderNum }}</span>
+            <a-form-item name="priority" label="显示顺序">
+              <span>{{ menuDetailForm.data.priority }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -57,7 +57,7 @@
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="status" label="菜单状态">
+            <a-form-item name="status" label="菜单禁用">
               <span>{{ AutoeeUtil.getDictLabelByKey(menuDetailForm.data.status, fatherPageData.sysShowHideDict) }}</span>
             </a-form-item>
           </a-col>

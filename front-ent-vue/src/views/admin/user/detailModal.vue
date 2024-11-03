@@ -89,7 +89,6 @@ const openModal = (record) => {
     pageData.roleDict = AutoeeUtil.getRoleDict(response.data.roles);
     userDetailForm.data.positionIds = response.data.positionIds;
     userDetailForm.data.roleIds = response.data.roleIds;
-    debugger
   });
 };
 

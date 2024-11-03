@@ -12,28 +12,23 @@
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="deptName" label="部门名称">
-              <span>{{ deptDetailForm.data.deptName }}</span>
+            <a-form-item name="name" label="部门名称">
+              <span>{{ deptDetailForm.data.name }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="orderNum" label="显示顺序">
-              <span>{{ deptDetailForm.data.orderNum }}</span>
+            <a-form-item name="priority" label="显示顺序">
+              <span>{{ deptDetailForm.data.priority }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="leader" label="负责人">
-              <span>{{ deptDetailForm.data.leader }}</span>
+            <a-form-item name="organLeader" label="负责人">
+              <span>{{ deptDetailForm.data.organLeader }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="phone" label="联系电话">
-              <span>{{ deptDetailForm.data.phone }}</span>
-            </a-form-item>
-          </a-col>
-          <a-col span="12">
-            <a-form-item name="email" label="邮箱">
-              <span>{{ deptDetailForm.data.email }}</span>
+            <a-form-item name="leaderMobile" label="联系电话">
+              <span>{{ deptDetailForm.data.leaderMobile }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -71,7 +66,7 @@ const deptDetailForm = reactive({ data: {} });
 // 打开详细窗口
 const openModal = (record) => {
   pageData.visible = true;
-  getDept(record.deptId).then((response) => {
+  getDept(record.id).then((response) => {
     deptDetailForm.data = response.data;
     deptDetailForm.data.parentId = AutoeeUtil.getDeptNameByDeptId(deptDetailForm.data.parentId, fatherPageData.deptTreeData);
   });

@@ -219,7 +219,7 @@ const clickDelete = () => {
 
 // 点击导出
 const clickExport = () => {
-  let exportUrl = 'admin/config/export';
+  let exportUrl = 'api/admin/config/export';
   let moduleName = "参数配置";
   let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
   AutoeeUtil.download(exportUrl, queryFormObj.data, exportFileName);

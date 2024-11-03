@@ -255,7 +255,7 @@ const clickDelete = () => {
 };
 // 点击导出
 const clickExport = () => {
-  AutoeeUtil.download('admin/user/export', queryForm.data, "操作日志_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+  AutoeeUtil.download('api/admin/user/export', queryForm.data, "操作日志_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 };
 </script>
 

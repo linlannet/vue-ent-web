@@ -257,7 +257,7 @@ import moment from 'moment';
 
 	// 点击导出
 	const clickExport = () => {
-		AutoeeUtil.download('admin/role/export', queryFormObj.data, "角色信息_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+		AutoeeUtil.download('api/admin/role/export', queryFormObj.data, "角色信息_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 	};
 </script>
 <style lang="less"></style>

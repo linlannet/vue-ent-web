@@ -229,7 +229,7 @@
 
 	// 点击导出
 	const clickExport = () => {
-		let exportUrl = 'admin/post/export';
+		let exportUrl = 'api/admin/post/export';
 		let moduleName = "岗位信息";
 		let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
 		AutoeeUtil.download(exportUrl, queryFormObj.data, exportFileName);

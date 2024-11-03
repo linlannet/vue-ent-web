@@ -311,7 +311,6 @@ const AutoeeUtil = {
         queryFunc.then((res) => {
             // console.log("getTableDataByQueryFunc: res=" + JSON.stringify(res))
             // 获取列表数据
-            debugger
             if (res.data.list) {
                 // 获取列表记录数，分页对象不一致，调整返回信息对应的字段
                 tableObj.total = res.data.totalCount;

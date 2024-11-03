@@ -267,7 +267,7 @@
 
 	// 点击导出
 	const clickExportType = () => {
-		AutoeeUtil.download('admin/dict/type/export', queryTypeForm.data, "字典类型_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+		AutoeeUtil.download('api/admin/dictionary/type/export', queryTypeForm.data, "字典类型_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 	};
 
 	// 列表数据
@@ -396,7 +396,7 @@
 
 	// 点击导出
 	const clickExportData = () => {
-		AutoeeUtil.download('admin/dict/data/export', queryDataForm.data, "字典值_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+		AutoeeUtil.download('api/admin/dictionary/data/export', queryDataForm.data, "字典值_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 	};
 
 	// 列表数据

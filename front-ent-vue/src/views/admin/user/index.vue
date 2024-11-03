@@ -261,7 +261,7 @@ const clickDelete = () => {
 
  // 点击导出
 const clickExport = () => {
-  AutoeeUtil.download('admin/user/export', queryFormObj.data, "用户信息_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+  AutoeeUtil.download('api/admin/user/export', queryFormObj.data, "用户信息_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 };
 
 </script>

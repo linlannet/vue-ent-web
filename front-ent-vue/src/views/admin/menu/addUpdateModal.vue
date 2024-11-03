@@ -20,8 +20,8 @@
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="orderNum" label="显示顺序" :rules="[{ required: true, message: '显示顺序不能为空！' }]">
-              <a-input v-model:value="menuAddUpdateForm.data.orderNum" :maxlength="30" placeholder="请填写显示顺序"></a-input>
+            <a-form-item name="priority" label="显示顺序" :rules="[{ required: true, message: '显示顺序不能为空！' }]">
+              <a-input v-model:value="menuAddUpdateForm.data.priority" :maxlength="30" placeholder="请填写显示顺序"></a-input>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -55,7 +55,7 @@
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="status" label="菜单状态" :rules="[{ required: true, message: '菜单状态不能为空！' }]">
+            <a-form-item name="status" label="菜单禁用" :rules="[{ required: true, message: '菜单禁用不能为空！' }]">
               <a-radio-group v-model:value="menuAddUpdateForm.data.status" :options="fatherPageData.sysNormalDisableDict" optionType="button" button-style="solid"></a-radio-group>
             </a-form-item>
           </a-col>

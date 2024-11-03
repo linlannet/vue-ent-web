@@ -235,7 +235,7 @@
 
 	// 点击导出
 	const clickExport = () => {
-		let exportUrl = 'admin/notice/export';
+		let exportUrl = 'api/admin/notice/export';
 		let moduleName = "通知公告";
 		let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
 		AutoeeUtil.download(exportUrl, queryFormObj.data, exportFileName);

@@ -14,8 +14,8 @@
             </a-form-item>
           </a-col>
         <a-col span="12">
-            <a-form-item name="orderNum" label="排序号" :rules="[{required: false}]">
-              <a-input v-model:value="addUpdateFormObj.data.orderNum" :maxlength="11" placeholder="请填写排序号" ></a-input>
+            <a-form-item name="priority" label="排序号" :rules="[{required: false}]">
+              <a-input v-model:value="addUpdateFormObj.data.priority" :maxlength="11" placeholder="请填写排序号" ></a-input>
             </a-form-item>
           </a-col>
         <a-col span="12">

@@ -127,19 +127,19 @@ import moment from 'moment';
 	AutoeeUtil.getDictsByType('sys_show_hide').then((res) => {
 		pageData.sysShowHideDict = res;
 	});
-	AutoeeUtil.getDictsByType('sys_normal_disable').then((res) => {
+	AutoeeUtil.getDictsByType('sys_disabled_enabled').then((res) => {
 		pageData.sysNormalDisableDict = res;
 	});
 	pageData.menuTypeDict = [{
-			value: 'M',
+			value: 'CATEGORY',
 			label: '目录'
 		},
 		{
-			value: 'C',
+			value: 'MENU',
 			label: '菜单'
 		},
 		{
-			value: 'F',
+			value: 'BUTTON',
 			label: '按钮'
 		},
 	];
@@ -242,7 +242,7 @@ import moment from 'moment';
 				dataIndex: 'visible',
 			},
 			{
-				title: '菜单状态',
+				title: '菜单禁用',
 				key: 'status',
 				dataIndex: 'status',
 			},

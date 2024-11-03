@@ -20,28 +20,23 @@
             </a-form-item>
           </a-col> -->
           <a-col span="12">
-            <a-form-item name="deptName" label="部门名称" :rules="[{ required: true, message: '部门名称不能为空！' }]">
-              <a-input v-model:value="deptAddUpdateForm.data.deptName" :maxlength="30" placeholder="请填写部门名称"></a-input>
+            <a-form-item name="name" label="部门名称" :rules="[{ required: true, message: '部门名称不能为空！' }]">
+              <a-input v-model:value="deptAddUpdateForm.data.name" :maxlength="30" placeholder="请填写部门名称"></a-input>
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="orderNum" label="显示顺序" :rules="[{ required: true, message: '显示顺序不能为空！' }]">
-              <a-input v-model:value="deptAddUpdateForm.data.orderNum" :maxlength="30" placeholder="请填写显示顺序"></a-input>
+            <a-form-item name="priority" label="显示顺序" :rules="[{ required: true, message: '显示顺序不能为空！' }]">
+              <a-input v-model:value="deptAddUpdateForm.data.priority" :maxlength="30" placeholder="请填写显示顺序"></a-input>
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="leader" label="负责人" :rules="[{}]">
-              <a-input v-model:value="deptAddUpdateForm.data.leader" :maxlength="30" placeholder="请填写负责人"></a-input>
+            <a-form-item name="organLeader" label="负责人" :rules="[{}]">
+              <a-input v-model:value="deptAddUpdateForm.data.organLeader" :maxlength="30" placeholder="请填写负责人"></a-input>
             </a-form-item>
           </a-col>
           <a-col span="12">
-            <a-form-item name="phone" label="联系电话" :rules="[{}]">
-              <a-input v-model:value="deptAddUpdateForm.data.phone" :maxlength="30" placeholder="请填写联系电话"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col span="12">
-            <a-form-item name="email" label="邮箱" :rules="[{ type: 'email', message: '请填写正确的邮箱！' }]">
-              <a-input v-model:value="deptAddUpdateForm.data.email" :maxlength="30" placeholder="请填写邮箱"></a-input>
+            <a-form-item name="organLeaderMobile" label="联系电话" :rules="[{}]">
+              <a-input v-model:value="deptAddUpdateForm.data.organLeaderMobile" :maxlength="30" placeholder="请填写联系电话"></a-input>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -96,7 +91,7 @@ const openUpdateModal = (record, tablePage) => {
   pageData.visible = true;
   pageData.operateType = 'update';
   pageData.title = '修改部门';
-  getDept(record.deptId).then((response) => {
+  getDept(record.id).then((response) => {
     deptAddUpdateForm.data = response.data;
     console.log('deptAddUpdateForm.data=' + JSON.stringify(deptAddUpdateForm.data));
   });
