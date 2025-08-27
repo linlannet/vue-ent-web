@@ -446,6 +446,25 @@ const AutoeeUtil = {
 			},
 		});
 	},
+    usePaginationV2: function(queryListFun, tableData) {
+        return usePagination(queryListFun, {
+            formatResult: (res) => {
+
+                // 获取列表记录数
+                tableData.total = res.data.total;
+                // 获取列表数据
+                if (res.data.list) {
+                    tableData.dataSource = res.data.page;
+                } else if (res.data) {
+                    tableData.dataSource = res.page;
+                }
+            },
+            pagination: {
+                currentKey: 'page', // 这个必须为page，否则翻页不好使
+                pageSizeKey: 'results', // 这个必须为results，否则切换每页显示多少条不好使
+            },
+        });
+    },
 	usePaginationByHandleTree: function(queryListFun, tableData, treeId) {
 		return usePagination(queryListFun, {
 			formatResult: (res) => {

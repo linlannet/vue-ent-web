@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 // 查询操作日志列表
-export function list(query) {
+export function listCommlog(query) {
   return request({
     url: '/api/monitor/commlog/list',
     method: 'get',

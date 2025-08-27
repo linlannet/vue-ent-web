@@ -90,14 +90,10 @@
 		message
 	} from 'ant-design-vue';
 import moment from 'moment';
-	import {
-		usePagination
-	} from 'vue-request';
 
 	// 当前页面使用的数据
 	const pageData = reactive({
 		statusDict: [],
-		deptTreeData: [],
 		deptTreeData: [],
 	});
 
@@ -215,8 +211,6 @@ import moment from 'moment';
 			},
 		],
 	});
-
-
 
 	// 查询列表数据方法
 	const queryTableData = () => {

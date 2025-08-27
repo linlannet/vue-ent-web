@@ -185,7 +185,7 @@
 	// 查询列表数据方法
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFunc(listNotice(queryFormObj.data), tableObj);
+		AutoeeUtil.getTableDataByQueryFuncV2(listNotice(queryFormObj.data), tableObj);
 	}
 
 	// 初始化查询列表数据

@@ -223,7 +223,7 @@ import moment from 'moment';
 	// 查询列表数据
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFunc(listTable(queryFormObj.data),tableObj);
+		AutoeeUtil.getTableDataByQueryFuncV2(listTable(queryFormObj.data),tableObj);
 	}
 
 	// 默认查询列表数据

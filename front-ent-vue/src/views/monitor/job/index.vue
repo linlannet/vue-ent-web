@@ -239,7 +239,7 @@
 	};
 
 	// 用户列表翻页数据：使用vue-request中分页方法，返回参数包含{ run, reload, loading, current, pageSize }
-	const jobTablePage = AutoeeUtil.usePagination(queryJobList, jobTableData);
+	const jobTablePage = AutoeeUtil.usePaginationV2(queryJobList, jobTableData);
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
 	const jobTablePagination = computed(() => AutoeeUtil.getTablePagination(jobTablePage));

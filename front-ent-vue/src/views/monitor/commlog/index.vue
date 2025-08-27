@@ -98,7 +98,7 @@
 
 <script setup name="Commlog">
 	import {
-		list,
+    listCommlog,
 		delCommlog,
 		cleanCommlog,
 		exportCommlog
@@ -128,8 +128,6 @@
 	AutoeeUtil.getDictsByType('sys_common_status').then((res) => {
 		pageData.sysCommonStatusDict = res;
 	});
-
-
 	// 查询Form
 	const queryFormRef = ref();
 	const queryCommlogForm = reactive({
@@ -229,7 +227,8 @@
 	// 查询列表数据
 	const queryCommlogList = () => {
 		// 调用后端列表查询方法，通过返回结果设置commlogTableObj.total，commlogTableObj.dataSource，commlogTableObj.loading
-		AutoeeUtil.getTableDataByQueryFunc(list(queryCommlogForm.data), commlogTableObj);
+		debugger
+    AutoeeUtil.getTableDataByQueryFuncV2(listCommlog(queryCommlogForm.data), commlogTableObj);
 	}
 
 	// 默认查询列表数据
