@@ -18,7 +18,7 @@ import {
 } from 'ant-design-vue';
 import {
 	getDicts as getDicts
-} from '@/api/admin/dict/data';
+} from '@/api/system/dictionary';
 import {
 	treeselect
 } from '@/api/admin/dept';
@@ -279,8 +279,8 @@ const AutoeeUtil = {
 				for (let d of res.data) {
 					if (d) {
 						dicts.push({
-							value: d.dictValue,
-							label: d.dictLabel
+                            value: d.dictValue || d.cddValue,
+                            label: d.dictLabel || d.name
 						});
 					}
 				}
@@ -428,9 +428,10 @@ const AutoeeUtil = {
     },
 
 	usePagination: function(queryListFun, tableData) {
-		return usePagination(queryListFun, {
+        return usePagination(queryListFun, {
 			formatResult: (res) => {
-				// 获取列表记录数
+
+                    // 获取列表记录数
 				tableData.total = res.data.totalCount;
 				// 获取列表数据
 				if (res.data.list) {

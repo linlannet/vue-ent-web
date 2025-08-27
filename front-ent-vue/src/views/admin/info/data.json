@@ -111,7 +111,7 @@
                     "othersExtends": {
                         "isAsync": true,
                         "asyncConfig": {
-                            "url": "/api/admin/dictionary/type/sys_common_status",
+                            "url": "/api/system/dictionary/type/sys_common_status",
                             "params": {},
                             "dataPath": "data"
                         },
@@ -179,7 +179,7 @@
                     "othersExtends": {
                         "isAsync": true,
                         "asyncConfig": {
-                            "url": "/api/admin/dictionary/type/sys_show_hide",
+                            "url": "/api/system/dictionary/type/sys_show_hide",
                             "params": {},
                             "dataPath": "data"
                         },
@@ -259,7 +259,7 @@
                 { "field": "delFlag", "label": "删除标记", "isRequired": "0", "htmlType": "input", "dictType": "" },
                 { "field": "description", "label": "说明", "isRequired": "0", "htmlType": "input", "dictType": "" },
                 ],
-                "getOptionsApi": "/api/admin/dictionary/type/{}",
+                "getOptionsApi": "/api/system/dictionary/type/{}",
                 "getOptionsParams": {},
                 "placeholder": "",
                 "setOptionsBind": {

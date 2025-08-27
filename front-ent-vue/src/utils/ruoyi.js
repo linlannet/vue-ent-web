@@ -154,7 +154,6 @@ export function handleTree(data, id, parentId, children) {
     parentId: parentId || 'parentId',
     childrenList: children || 'children',
   };
-
   var childrenListMap = {};
   var nodeIds = {};
   var tree = [];

@@ -184,7 +184,7 @@
 	} from 'ant-design-vue';
 	import {
 		optionSelect as getDictOptionSelect
-	} from '@/api/admin/dict/type';
+	} from '@/api/system/dictype';
 	import {
 		listMenu as getMenuTreeselect
 	} from '@/api/admin/menu';
