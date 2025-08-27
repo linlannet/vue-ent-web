@@ -24,7 +24,7 @@ export default ({ mode }) => {
       proxy: {
         '/dev_api': {
           // target: 'http://localhost:8901',
-          target: 'http://localhost:8080/stage-dev/',
+          target: 'http://localhost:8081/',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/dev_api/, ''),
         },

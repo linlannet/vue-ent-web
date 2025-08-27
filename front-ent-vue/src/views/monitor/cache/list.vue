@@ -7,7 +7,7 @@
             <span><i class="el-icon-collection"></i> 缓存列表</span>
             <el-button
               style="float: right; padding: 3px 0"
-              type="text"
+              type="info"
               icon="el-icon-refresh-right"
               @click="refreshCacheNames()"
             ></el-button>
@@ -46,11 +46,11 @@
               align="center"
               class-name="small-padding fixed-width"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-button
-                  size="mini"
-                  type="text"
-                  icon="el-icon-delete"
+                  size="small"
+                  type="info"
+                  icon="Delete"
                   @click="handleClearCacheName(scope.row)"
                 ></el-button>
               </template>
@@ -65,7 +65,7 @@
             <span><i class="el-icon-key"></i> 键名列表</span>
             <el-button
               style="float: right; padding: 3px 0"
-              type="text"
+              type="info"
               icon="el-icon-refresh-right"
               @click="refreshCacheKeys()"
             ></el-button>
@@ -96,11 +96,11 @@
               align="center"
               class-name="small-padding fixed-width"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-button
-                  size="mini"
-                  type="text"
-                  icon="el-icon-delete"
+                  size="small"
+                  type="info"
+                  icon="Delete"
                   @click="handleClearCacheKey(scope.row)"
                 ></el-button>
               </template>
@@ -115,7 +115,7 @@
             <span><i class="el-icon-document"></i> 缓存内容</span>
             <el-button
               style="float: right; padding: 3px 0"
-              type="text"
+              type="info"
               icon="el-icon-refresh-right"
               @click="handleClearCacheAll()"
               >清理全部</el-button

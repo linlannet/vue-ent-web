@@ -1,9 +1,9 @@
 import request from '/src/utils/request'
 
-// 获取路由
-export const getRouters = () => {
+// 获取首页路由
+export const getIndexRouters = () => {
   return request({
-    url: '/getRouters',
+    url: '/appIndexInfo',
     method: 'get'
   })
 }
