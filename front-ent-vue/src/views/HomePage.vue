@@ -25,16 +25,16 @@
             <a style="color: rgb(253, 253, 253)" @click.prevent>
               {{ vueStore.getters.nickName }}&nbsp;
               <!-- <DownOutlined /> -->
-              <AutoeeIcon icon="DownOutlined" />
+              <LocalIcon icon="DownOutlined" />
             </a>
             <template #overlay>
               <a-menu>
                 <!--                  <a-menu-item>-->
-                <!--                    <AutoeeIcon icon="SettingOutlined" style="padding-right: 10px" />-->
+                <!--                    <LocalIcon icon="SettingOutlined" style="padding-right: 10px" />-->
                 <!--                    <a @click="enterPersonalCenter" style="padding-right: 20px">个人中心</a>-->
                 <!--                  </a-menu-item>-->
                 <a-menu-item>
-                  <AutoeeIcon icon="LogoutOutlined" style="padding-right: 10px" />
+                  <LocalIcon icon="LogoutOutlined" style="padding-right: 10px" />
                   <a @click="logout" style="padding-right: 20px">退出登录</a>
                 </a-menu-item>
               </a-menu>
@@ -53,21 +53,21 @@
           <a-menu-item key="workbench"
                        @click="clickMenuItem('HomePage', '/home', '主页', 'Workbench', '/home', '工作台', '/home')">
             <template #icon>
-              <AutoeeIcon icon="HomeOutlined" />
+              <LocalIcon icon="HomeOutlined" />
             </template>
             工作台
           </a-menu-item>
           <!-- 循环生成菜单：菜单的key使用sidebarRouters中的path，父菜单的key带“/”，子菜单的key不带“/” -->
           <a-sub-menu v-for="router in sidebarRouters" :key="router.path">
             <template #icon>
-              <AutoeeIcon :icon="router.meta.icon" />
+              <LocalIcon :icon="router.meta.icon" />
             </template>
             <template #title>{{ router.meta.title }}</template>
             <div v-for="children in router.children" :key="children.path">
               <!-- 二级父菜单 -->
               <a-sub-menu v-if="children.children" :key="children.path">
                 <template #icon>
-                  <AutoeeIcon :icon="children.meta.icon" />
+                  <LocalIcon :icon="children.meta.icon" />
                 </template>
                 <template #title>{{ children.meta.title }}</template>
                 <!-- 三级菜单 -->
@@ -75,7 +75,7 @@
                   clickThreeLevelMenuItem(router.path, children.name, children.path, children.meta.title, threeLevelChildren.name || threeLevelChildren.path, threeLevelChildren.path, threeLevelChildren.meta.title, threeLevelChildren.name || threeLevelChildren.component, threeLevelChildren)
                   ">
                   <template #icon>
-                    <AutoeeIcon :icon="threeLevelChildren.meta.icon" />
+                    <LocalIcon :icon="threeLevelChildren.meta.icon" />
                   </template>
                   {{ threeLevelChildren.meta.title }}
                 </a-menu-item>
@@ -84,7 +84,7 @@
               <a-menu-item v-else :key="children.component"
                            @click="clickMenuItem(router.name, router.path, router.meta.title, children.name || children.path, children.path, children.meta.title, children.name || children.component, children)">
                 <template #icon>
-                  <AutoeeIcon :icon="children.meta.icon" />
+                  <LocalIcon :icon="children.meta.icon" />
                 </template>
                 {{ children.meta.title }}
               </a-menu-item>
@@ -109,8 +109,8 @@ import { ref, computed, reactive, nextTick } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useStore, mapState, mapGetters } from 'vuex';
 import { UserOutlined, MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined, DownOutlined } from '@ant-design/icons-vue';
-import { AutoeeIcon } from '@/utils/AutoeeIcon.js';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import { LocalIcon } from '@/utils/LocalIcon.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 // 国际化：显示中文
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
 import dayjs from 'dayjs';
@@ -249,7 +249,7 @@ const logout = () => {
 
 // 进入个人中心
 const enterPersonalCenter = () => {
-  AutoeeUtil.messageInfo('个人中心功能尚未实现！');
+  LocalUtil.messageInfo('个人中心功能尚未实现！');
 };
 </script>
 
@@ -257,7 +257,7 @@ const enterPersonalCenter = () => {
 // 对antd的tabs和menu部分样式进行了重写
 @import '/src/assets/styles/homePage/homePageStyles.less';
 // 引入默认的全局样式
-@import '/src/assets/styles/autoeeGlobalStyles.less';
+@import '/src/assets/styles/eframeGlobalStyles.less';
 
 // 兼容图标大小
 .icon-svg.ant-menu-item-icon {

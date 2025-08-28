@@ -21,25 +21,25 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
 					<a-button type="primary" @click="openJobAddModal()" v-hasPermi="['monitor:job:add']">
-						<AutoeeIcon icon="plus-outlined" />新增
+						<LocalIcon icon="plus-outlined" />新增
 					</a-button>
 					<a-button type="primary" danger @click="clickDeleteJob()"
 						:disabled="jobTableData.selectedRowKeys.length <= 0" v-hasPermi="['monitor:job:remove']">
-						<AutoeeIcon icon="delete-outlined" />删除
+						<LocalIcon icon="delete-outlined" />删除
 					</a-button>
 					<a-button type="primary" @click="clickExport()" v-hasPermi="['monitor:job:export']">
-						<AutoeeIcon icon="export-outlined" />导出
+						<LocalIcon icon="export-outlined" />导出
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="jobTablePage.reload()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetJobQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -55,22 +55,22 @@
 				</template>
 				<template v-else-if="column.key === 'jobGroup'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.jobGroup, pageData.jobGroupDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.jobGroup, pageData.jobGroupDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'misfirePolicy'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.misfirePolicy, pageData.misfirePolicyDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.misfirePolicy, pageData.misfirePolicyDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'concurrent'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.concurrent, pageData.sysYesNoDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.concurrent, pageData.sysYesNoDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'status'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.status, pageData.sysJobStatusDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.status, pageData.sysJobStatusDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'jobTableOperateCol'">
@@ -108,9 +108,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -148,10 +148,10 @@
 			label: '禁止'
 		},
 	];
-	AutoeeUtil.getDictsByType('sys_job_group').then((res) => {
+	LocalUtil.getDictsByType('sys_job_group').then((res) => {
 		pageData.jobGroupDict = res;
 	});
-	AutoeeUtil.getDictsByType('sys_job_status').then((res) => {
+	LocalUtil.getDictsByType('sys_job_status').then((res) => {
 		pageData.sysJobStatusDict = res;
 	});
 
@@ -165,7 +165,7 @@
 
 	// 重置查询Form
 	const resetJobQueryForm = () => {
-		AutoeeUtil.resetFormFieldsToEmpty(queryJobForm.data);
+		LocalUtil.resetFormFieldsToEmpty(queryJobForm.data);
 		jobTablePage.reload();
 	};
 
@@ -239,14 +239,14 @@
 	};
 
 	// 用户列表翻页数据：使用vue-request中分页方法，返回参数包含{ run, reload, loading, current, pageSize }
-	const jobTablePage = AutoeeUtil.usePaginationV2(queryJobList, jobTableData);
+	const jobTablePage = LocalUtil.usePaginationV2(queryJobList, jobTableData);
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
-	const jobTablePagination = computed(() => AutoeeUtil.getTablePagination(jobTablePage));
+	const jobTablePagination = computed(() => LocalUtil.getTablePagination(jobTablePage));
 
 	// 手动翻页方法
 	const jobTableHandChangePage = (page, filters, sorter) => {
-		AutoeeUtil.tableHandChangePage(jobTablePage, page, filters, sorter);
+		LocalUtil.tableHandChangePage(jobTablePage, page, filters, sorter);
 	};
 
 	// 列表选中方法
@@ -274,9 +274,9 @@
 	
 	// 点击删除
 	const clickDeleteJob = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delJob(jobTableData.selectedRowKeys).then((res) => {
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				jobTablePage.reload();
 			});
 		});
@@ -284,7 +284,7 @@
 	
 	// 点击导出
 	const clickExport = () => {
-		AutoeeUtil.download('monitor/job/export', queryJobForm.data, "定时任务_" + moment().format('YYYY-MM-DD_HH-mm-ss') +
+		LocalUtil.download('monitor/job/export', queryJobForm.data, "定时任务_" + moment().format('YYYY-MM-DD_HH-mm-ss') +
 			".xlsx");
 	};
 </script>

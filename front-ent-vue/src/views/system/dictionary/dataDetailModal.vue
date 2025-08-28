@@ -4,7 +4,7 @@
       <template #footer>
         <a-button @click="pageData.visible = false">关闭</a-button>
       </template>
-      <a-form class="autoee-detail-page" ref="dataDetailFormRef" name="dataDetailForm" :model="dataDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+      <a-form class="frame-detail-page" ref="dataDetailFormRef" name="dataDetailForm" :model="dataDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
         <a-row :gutter="24">
           <a-col span="12">
             <a-form-item name="dictType" label="字典类型">
@@ -28,7 +28,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="status" label="状态">
-              <span>{{ AutoeeUtil.getDictLabelByKey(dataDetailForm.data.status, fatherPageData.sysNormalDisableDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(dataDetailForm.data.status, fatherPageData.sysNormalDisableDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -43,7 +43,7 @@
           </a-col>
           <!-- <a-col span="12">
             <a-form-item name="isDefault" label="是否默认">
-              <span>{{ AutoeeUtil.getDictLabelByKey(dataDetailForm.data.isDefault, fatherPageData.sysYesNoDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(dataDetailForm.data.isDefault, fatherPageData.sysYesNoDict) }}</span>
             </a-form-item>
           </a-col> -->
           <a-col span="12">
@@ -60,7 +60,7 @@
 <script setup>
 import { getData } from '@/api/system/dictionary';
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 
 // 父页面公用数据
 const fatherPageData = defineProps({

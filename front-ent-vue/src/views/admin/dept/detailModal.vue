@@ -4,7 +4,7 @@
       <template #footer>
         <a-button @click="pageData.visible = false">关闭</a-button>
       </template>
-      <a-form class="autoee-detail-page" ref="deptDetailFormRef" name="deptDetailForm" :model="deptDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+      <a-form class="frame-detail-page" ref="deptDetailFormRef" name="deptDetailForm" :model="deptDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
         <a-row :gutter="24">
           <a-col span="12">
             <a-form-item name="parentId" label="上级部门">
@@ -33,7 +33,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="status" label="部门状态">
-              <span>{{ AutoeeUtil.getDictLabelByKey(deptDetailForm.data.status, fatherPageData.statusDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(deptDetailForm.data.status, fatherPageData.statusDict) }}</span>
             </a-form-item>
           </a-col>
         </a-row>
@@ -45,7 +45,7 @@
 <script setup>
 import { getDept } from '@/api/admin/dept';
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 
 // 父页面公用数据
 const fatherPageData = defineProps({
@@ -68,7 +68,7 @@ const openModal = (record) => {
   pageData.visible = true;
   getDept(record.id).then((response) => {
     deptDetailForm.data = response.data;
-    deptDetailForm.data.parentId = AutoeeUtil.getDeptNameByDeptId(deptDetailForm.data.parentId, fatherPageData.deptTreeData);
+    deptDetailForm.data.parentId = LocalUtil.getDeptNameByDeptId(deptDetailForm.data.parentId, fatherPageData.deptTreeData);
   });
 };
 

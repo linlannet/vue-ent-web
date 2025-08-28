@@ -4,7 +4,7 @@
       <template #footer>
         <a-button @click="pageData.visible = false">关闭</a-button>
       </template>
-      <a-form class="autoee-detail-page" ref="commlogDetailFormRef" name="commlogDetailForm" :model="commlogDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+      <a-form class="frame-detail-page" ref="commlogDetailFormRef" name="commlogDetailForm" :model="commlogDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
         <a-row :gutter="24">
           <a-col span="12">
             <a-form-item name="title" label="系统模块">
@@ -13,7 +13,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="businessType" label="操作类型">
-              <span>{{ AutoeeUtil.getDictLabelByKey(commlogDetailForm.data.businessType, fatherPageData.sysOperTypeDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(commlogDetailForm.data.businessType, fatherPageData.sysOperTypeDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -28,7 +28,7 @@
           </a-col>
           <!-- <a-col span="12">
             <a-form-item name="operatorType" label="操作类别">
-              <span>{{ AutoeeUtil.getDictLabelByKey(commlogDetailForm.data.operatorType, fatherPageData.sysOperTypeDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(commlogDetailForm.data.operatorType, fatherPageData.sysOperTypeDict) }}</span>
             </a-form-item>
           </a-col> -->
           <a-col span="12">
@@ -68,7 +68,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="status" label="操作状态">
-              <span>{{ AutoeeUtil.getDictLabelByKey(commlogDetailForm.data.status, fatherPageData.sysCommonStatusDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(commlogDetailForm.data.status, fatherPageData.sysCommonStatusDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -90,7 +90,7 @@
 <script setup>
 // import { getCommlog } from "@/api/monitor/commlog";
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 
 // 父页面公用数据
 const fatherPageData = defineProps({

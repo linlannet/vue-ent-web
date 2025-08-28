@@ -32,7 +32,7 @@
 
 <script setup>
 import { computed, reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { resetUserPwd } from '@/api/admin/user';
 import { message } from 'ant-design-vue';
 
@@ -60,12 +60,12 @@ const clickResetPasswordModalOk = (e) => {
     .then((values) => {
       if (resetPasswordForm.data.password === resetPasswordForm.data.password2) {
         resetUserPwd(resetPasswordForm.data.adminId, resetPasswordForm.data.password).then((response) => {
-          AutoeeUtil.messageSuccess('用户账号[' + resetPasswordForm.data.username + ']重置密码成功。');
+          LocalUtil.messageSuccess('用户账号[' + resetPasswordForm.data.username + ']重置密码成功。');
           pageData.visible = false;
-          AutoeeUtil.resetFormFieldsToEmpty(resetPasswordForm.data);
+          LocalUtil.resetFormFieldsToEmpty(resetPasswordForm.data);
         });
       } else {
-       AutoeeUtil.ms('两次输入的密码不一致，请重新输入！');
+       LocalUtil.ms('两次输入的密码不一致，请重新输入！');
       }
     })
     .catch((info) => {
@@ -75,7 +75,7 @@ const clickResetPasswordModalOk = (e) => {
 
 // 点击窗口取消
 const clickResetPasswordModalCancel = () => {
-  AutoeeUtil.resetFormFieldsToEmpty(resetPasswordForm.data);
+  LocalUtil.resetFormFieldsToEmpty(resetPasswordForm.data);
 };
 
 // 对外暴露出去

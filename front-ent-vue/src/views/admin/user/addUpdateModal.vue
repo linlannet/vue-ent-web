@@ -19,12 +19,12 @@
               </a-tree-select>
             </a-form-item>
           </a-col>
-          <a-col :span="24" class="autoee-form-whole-row">
+          <a-col :span="24" class="frame-form-whole-row">
             <a-form-item name="positionIds" label="岗位" :labelCol="{ span: 4 }" :wrapperCol="{ span: 14 }">
               <a-select mode="multiple" v-model:value="userAddUpdateForm.data.positionIds" :options="pageData.postDict" placeholder="请选择岗位"> </a-select>
             </a-form-item>
           </a-col>
-          <a-col :span="24" class="autoee-form-whole-row">
+          <a-col :span="24" class="frame-form-whole-row">
             <a-form-item name="roleIds" label="角色" :labelCol="{ span: 4 }" :wrapperCol="{ span: 14 }">
               <a-select mode="multiple" v-model:value="userAddUpdateForm.data.roleIds" :options="pageData.roleDict" placeholder="请选择角色"> </a-select>
             </a-form-item>
@@ -57,7 +57,7 @@
 
 <script setup>
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { addUser, getUser, updateUser } from '@/api/admin/user';
 import { message } from 'ant-design-vue';
 
@@ -75,13 +75,13 @@ const pageData = reactive({
   postDict: [],
   roleDict: [],
 });
-AutoeeUtil.getDictsByType('sys_user_sex').then((res) => {
+LocalUtil.getDictsByType('sys_user_sex').then((res) => {
   pageData.sexDict = res;
 });
-AutoeeUtil.getDeptTreeData().then((res) => {
+LocalUtil.getDeptTreeData().then((res) => {
   pageData.deptTreeData = res.data;
 });
-AutoeeUtil.getDictsByType('sys_normal_disable').then((res) => {
+LocalUtil.getDictsByType('sys_normal_disable').then((res) => {
   pageData.statusDict = res;
 });
 
@@ -90,7 +90,7 @@ const userAddUpdateFormRef = ref();
 const userAddUpdateForm = reactive({ data: { positionIds: [], roleIds: [] } });
 // 重置userAddUpdateForm
 const resetuserAddUpdateForm = () => {
-  AutoeeUtil.resetFormFieldsToEmpty(userAddUpdateForm.data);
+  LocalUtil.resetFormFieldsToEmpty(userAddUpdateForm.data);
   // 值为数组时，特殊处理下
   userAddUpdateForm.data.positionIds = [];
   userAddUpdateForm.data.roleIds = [];
@@ -102,8 +102,8 @@ const openAddModal = (tablePage) => {
   pageData.operateType = 'add';
   pageData.title = '新增用户';
   getUser().then((response) => {
-    pageData.postDict = AutoeeUtil.getPostDict(response.data.positions);
-    pageData.roleDict = AutoeeUtil.getRoleDict(response.data.roles);
+    pageData.postDict = LocalUtil.getPostDict(response.data.positions);
+    pageData.roleDict = LocalUtil.getRoleDict(response.data.roles);
   });
 };
 
@@ -114,8 +114,8 @@ const openUpdateModal = (record, tablePage) => {
   pageData.title = '修改用户';
   getUser(record.adminId).then((response) => {
     userAddUpdateForm.data = response.data;
-    pageData.postDict = AutoeeUtil.getPostDict(response.data.positions);
-    pageData.roleDict = AutoeeUtil.getRoleDict(response.data.roles);
+    pageData.postDict = LocalUtil.getPostDict(response.data.positions);
+    pageData.roleDict = LocalUtil.getRoleDict(response.data.roles);
     userAddUpdateForm.data.positionIds = response.data.positionIds;
     userAddUpdateForm.data.roleIds = response.data.roleIds;
     console.log(userAddUpdateForm.data);
@@ -133,7 +133,7 @@ const clickModalOk = (e) => {
           resetuserAddUpdateForm();
           // 调用父页面刷新方法
           pageEmit("refreshFatherPageTable");
-          AutoeeUtil.messageSuccess('新增操作成功。');
+          LocalUtil.messageSuccess('新增操作成功。');
         });
       } else if (pageData.operateType === 'update') {
         updateUser(userAddUpdateForm.data).then((res) => {
@@ -141,7 +141,7 @@ const clickModalOk = (e) => {
           resetuserAddUpdateForm();
           // 调用父页面刷新方法
           pageEmit("refreshFatherPageTable");
-          AutoeeUtil.messageSuccess('修改操作成功。');
+          LocalUtil.messageSuccess('修改操作成功。');
         });
       }
     })

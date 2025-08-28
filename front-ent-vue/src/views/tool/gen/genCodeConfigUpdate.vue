@@ -174,7 +174,7 @@
 		reactive,
 		ref
 	} from 'vue';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		getGenTable,
 		updateGenTable
@@ -190,7 +190,7 @@
 	} from '@/api/admin/menu';
 	import {
 		handleTree
-	} from '@/utils/ruoyi.js';
+	} from '@/utils/common';
 
 	// 引入父页面方法
 	const pageEmit = defineEmits(["refreshFatherPageTable"]);
@@ -206,7 +206,7 @@
 		menusDict: [],
 		deptTreeData: [],
 	});
-	AutoeeUtil.getDeptTreeData().then((res) => {
+	LocalUtil.getDeptTreeData().then((res) => {
 		pageDataObj.deptTreeData = res.data;
 	});
 
@@ -497,7 +497,7 @@
 				};
 				// console.log('genTable=' + JSON.stringify(genTable));
 				updateGenTable(genTable).then((res) => {
-					AutoeeUtil.messageInfo(res.msg);
+					LocalUtil.messageInfo(res.msg);
 					// 调用父页面刷新方法
 					pageEmit("refreshFatherPageTable");
 
@@ -508,7 +508,7 @@
 				});
 			})
 			.catch((info) => {
-				AutoeeUtil.messageWarn('请确认【1】基本信息标签页中的内容已填写完整！' + info);
+				LocalUtil.messageWarn('请确认【1】基本信息标签页中的内容已填写完整！' + info);
 			});
 	};
 

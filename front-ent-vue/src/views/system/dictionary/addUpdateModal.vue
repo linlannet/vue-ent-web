@@ -40,7 +40,7 @@
 		reactive,
 		ref
 	} from 'vue';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		getType,
 		addType,
@@ -73,7 +73,7 @@
 	});
 	// 重置Form
 	const resetTypeAddUpdateForm = () => {
-		AutoeeUtil.resetFormFieldsToEmpty(typeAddUpdateForm.data);
+		LocalUtil.resetFormFieldsToEmpty(typeAddUpdateForm.data);
 	};
 
 	// 打开新增窗口
@@ -104,7 +104,7 @@
 						resetTypeAddUpdateForm();
 						// 调用父页面刷新方法
 						pageEmit("refreshFatherTypeTableData");
-						AutoeeUtil.messageSuccess('新增操作成功。');
+						LocalUtil.messageSuccess('新增操作成功。');
 					});
 				} else if (pageData.operateType === 'update') {
 					updateType(typeAddUpdateForm.data).then((res) => {
@@ -112,7 +112,7 @@
 						resetTypeAddUpdateForm();
 						// 调用父页面刷新方法
 						pageEmit("refreshFatherTypeTableData");
-						AutoeeUtil.messageSuccess('修改操作成功。');
+						LocalUtil.messageSuccess('修改操作成功。');
 					});
 				}
 			})

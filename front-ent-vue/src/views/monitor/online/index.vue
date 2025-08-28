@@ -14,13 +14,13 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="24" style="text-align: right">
 					<a-button type="primary" @click="queryTableData()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -35,7 +35,7 @@
 					{{ index + 1 }}
 				</template>
 				<template v-else-if="column.key === 'loginTime'">
-					<span> {{ AutoeeUtil.parseDateTime(record.loginTime) }} </span>
+					<span> {{ LocalUtil.parseDateTime(record.loginTime) }} </span>
 				</template>
 				<template v-else-if="column.key === 'onlineTableOperateCol'">
 					<span>
@@ -58,9 +58,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -72,10 +72,10 @@
 		sysCommonStatusDict: [],
 	});
 
-	AutoeeUtil.getDictsByType('sys_oper_type').then((res) => {
+	LocalUtil.getDictsByType('sys_oper_type').then((res) => {
 		pageData.sysOperTypeDict = res;
 	});
-	AutoeeUtil.getDictsByType('sys_common_status').then((res) => {
+	LocalUtil.getDictsByType('sys_common_status').then((res) => {
 		pageData.sysCommonStatusDict = res;
 	});
 
@@ -104,10 +104,10 @@
 	};
 	// 点击强退
 	const clickForceLogout = (row) => {
-		AutoeeUtil.confirmOperate('强退', () => {
+		LocalUtil.confirmOperate('强退', () => {
 			forceLogout(row.tokenId)
 				.then(() => {
-					AutoeeUtil.messageSuccess('强退操作成功。');
+					LocalUtil.messageSuccess('强退操作成功。');
 					queryTableData();
 				})
 				.catch(() => {});
@@ -184,14 +184,14 @@
 	// 查询列表数据方法
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFunc(list(queryFormObj.data), tableObj);
+		LocalUtil.getTableDataByQueryFunc(list(queryFormObj.data), tableObj);
 	}
 
 	// 初始化查询列表数据
 	queryTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {

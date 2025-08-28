@@ -4,7 +4,7 @@
       <template #footer>
         <a-button @click="pageData.visible = false">关闭</a-button>
       </template>
-      <a-form class="autoee-detail-page" ref="menuDetailFormRef" name="menuDetailForm" :model="menuDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+      <a-form class="frame-detail-page" ref="menuDetailFormRef" name="menuDetailForm" :model="menuDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
         <a-row :gutter="24">
           <!-- <a-col span="12">
             <a-form-item name="menuName" label="用户账号">
@@ -18,7 +18,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="parentId" label="上级菜单">
-              <span> {{ AutoeeUtil.getMenuNameByMenuId(menuDetailForm.data.parentId, pageData.menusDict) }}</span>
+              <span> {{ LocalUtil.getMenuNameByMenuId(menuDetailForm.data.parentId, pageData.menusDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -43,22 +43,22 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="isFrame" label="是否为外链">
-              <span>{{ AutoeeUtil.getDictLabelByKey(menuDetailForm.data.isFrame, fatherPageData.sysYesNoDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(menuDetailForm.data.isFrame, fatherPageData.sysYesNoDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
             <a-form-item name="menuType" label="菜单类型">
-              <span>{{ AutoeeUtil.getDictLabelByKey(menuDetailForm.data.menuType, fatherPageData.menuTypeDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(menuDetailForm.data.menuType, fatherPageData.menuTypeDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
             <a-form-item name="visible" label="是否显示">
-              <span>{{ AutoeeUtil.getDictLabelByKey(menuDetailForm.data.visible, fatherPageData.sysYesNoDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(menuDetailForm.data.visible, fatherPageData.sysYesNoDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
             <a-form-item name="status" label="菜单禁用">
-              <span>{{ AutoeeUtil.getDictLabelByKey(menuDetailForm.data.status, fatherPageData.sysShowHideDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(menuDetailForm.data.status, fatherPageData.sysShowHideDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -68,7 +68,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="icon" label="菜单图标">
-              <span> <AutoeeIcon :icon="menuDetailForm.data.icon" style="color: blue; padding-right: 10px" />{{ menuDetailForm.data.icon }} </span>
+              <span> <LocalIcon :icon="menuDetailForm.data.icon" style="color: blue; padding-right: 10px" />{{ menuDetailForm.data.icon }} </span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -85,9 +85,9 @@
 <script setup>
 import { listMenu as getMenuTreeselect, getMenu } from '@/api/admin/menu';
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
-import { AutoeeIcon } from '@/utils/AutoeeIcon.js';
-import { handleTree } from '@/utils/ruoyi.js';
+import LocalUtil from '@/utils/LocalUtil.js';
+import { LocalIcon } from '@/utils/LocalIcon.js';
+import { handleTree } from '@/utils/common';
 
 // 父页面公用数据
 const fatherPageData = defineProps({

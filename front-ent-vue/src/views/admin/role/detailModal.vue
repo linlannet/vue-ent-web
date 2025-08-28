@@ -4,7 +4,7 @@
       <template #footer>
         <a-button @click="pageData.visible = false">关闭</a-button>
       </template>
-      <a-form class="autoee-detail-page" ref="roleDetailFormRef" name="roleDetailForm" :model="roleDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+      <a-form class="frame-detail-page" ref="roleDetailFormRef" name="roleDetailForm" :model="roleDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
         <a-row :gutter="24">
           <a-col span="12">
             <a-form-item name="roleName" label="角色名称">
@@ -23,12 +23,12 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="dataScope" label="数据权限">
-              <span>{{ AutoeeUtil.getDictLabelByKey(roleDetailForm.data.dataScope, fatherPageData.dataScopeDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(roleDetailForm.data.dataScope, fatherPageData.dataScopeDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
             <a-form-item name="status" label="角色状态">
-              <span>{{ AutoeeUtil.getDictLabelByKey(roleDetailForm.data.status, fatherPageData.sysNormalDisableDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(roleDetailForm.data.status, fatherPageData.sysNormalDisableDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -63,9 +63,9 @@
 <script setup>
 import { getRole } from '@/api/admin/role';
 import { listMenu as getMenuTreeselect } from '@/api/admin/menu';
-import { handleTree } from '@/utils/ruoyi.js';
+import { handleTree } from '@/utils/common';
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { treeselect as menuTreeselect, roleMenuTreeselect } from '@/api/admin/menu';
 import { treeselect as deptTreeselect, roleDeptTreeselect } from '@/api/admin/dept';
 

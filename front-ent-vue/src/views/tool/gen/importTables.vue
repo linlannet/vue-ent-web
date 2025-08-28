@@ -17,10 +17,10 @@
 					</a-col>
 					<a-col :span="8" style="text-align: right">
 						<a-button type="primary" @click="queryTableData()">
-							<AutoeeIcon icon="SearchOutlined" />查询
+							<LocalIcon icon="SearchOutlined" />查询
 						</a-button>
 						<a-button @click="resetQueryForm()">
-							<AutoeeIcon icon="redo-outlined" />重置
+							<LocalIcon icon="redo-outlined" />重置
 						</a-button>
 					</a-col>
 				</a-row>
@@ -50,10 +50,10 @@
 		ref,
 		computed
 	} from 'vue';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
 
 	// 引入父页面方法
 	const pageEmit = defineEmits(["refreshFatherPageTable"]);
@@ -69,13 +69,13 @@
 		postDict: [],
 		roleDict: [],
 	});
-	AutoeeUtil.getDictsByType('sys_user_sex').then((res) => {
+	LocalUtil.getDictsByType('sys_user_sex').then((res) => {
 		pageDataObj.sexDict = res;
 	});
-	AutoeeUtil.getDeptTreeData().then((res) => {
+	LocalUtil.getDeptTreeData().then((res) => {
 		pageDataObj.deptTreeData = res.data;
 	});
-	AutoeeUtil.getDictsByType('sys_normal_disable').then((res) => {
+	LocalUtil.getDictsByType('sys_normal_disable').then((res) => {
 		pageDataObj.statusDict = res;
 	});
 
@@ -150,7 +150,7 @@
 	// 查询列表数据
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置commlogTableObj.total，commlogTableObj.dataSource，commlogTableObj.loading
-		AutoeeUtil.getTableDataByQueryFuncV2(listDbTable(queryFormObj.data), tableObj);
+		LocalUtil.getTableDataByQueryFuncV2(listDbTable(queryFormObj.data), tableObj);
 	}
 
 	// 默认查询列表数据
@@ -158,7 +158,7 @@
 
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {
 		queryFormObj.data.limit = page.limit;
@@ -176,13 +176,13 @@
 	const clickModalOk = (e) => {
 		const tableNames = tableObj.selectedRowKeys.join(',');
 		if (tableNames == '') {
-			AutoeeUtil.messageWarn('请选择要导入的表！');
+			LocalUtil.messageWarn('请选择要导入的表！');
 			return;
 		}
 		importTable({
 			tables: tableNames
 		}).then((res) => {
-			AutoeeUtil.messageSuccess('导入表操作成功。');
+			LocalUtil.messageSuccess('导入表操作成功。');
 			if (res.code === 200) {
 				pageDataObj.visible = false;
 				resetQueryForm();

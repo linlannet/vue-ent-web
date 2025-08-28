@@ -4,8 +4,8 @@ import {
 } from 'vue';
 import * as $Icon from '@ant-design/icons-vue';
 import {
-	AutoeeIcon
-} from '@/utils/AutoeeIcon.js';
+	LocalIcon
+} from '@/utils/LocalIcon.js';
 import axios from 'axios';
 import {
 	saveAs
@@ -34,12 +34,12 @@ import {
 import {
 	handleTree,
 	tansParams
-} from '@/utils/ruoyi.js';
+} from '@/utils/common';
 import errorCode from '@/utils/errorCode';
 import {
 	parseTime,
 	blobValidate
-} from '@/utils/ruoyi';
+} from '@/utils/common';
 import request from '@/utils/request';
 import {
 	download as commDownload
@@ -48,7 +48,7 @@ import {
 const baseURL =
 	import.meta.env.VITE_API_DOMAIN;
 
-const AutoeeUtil = {
+const LocalUtil = {
 	parseDateTime: function(dateTime, pattern) {
 		return parseTime(dateTime, pattern);
 	},
@@ -177,7 +177,7 @@ const AutoeeUtil = {
 				}
 				// if (menu.children) {
 				//   console.log('menu.children=' + JSON.stringify(menu.children));
-				//   return AutoeeUtil.getmenuNameBymenuId(menuId, menu.children);
+				//   return LocalUtil.getmenuNameBymenuId(menuId, menu.children);
 				// }
 				if (menu.children) {
 					for (let index = 0; index < menu.children.length; index++) {
@@ -201,15 +201,15 @@ const AutoeeUtil = {
 		}
 	},
 	getIcon: function(iconName) {
-		return AutoeeIcon({
+		return LocalIcon({
 			icon: iconName
 		});
 	},
 	confirmDeleteSelectedData: function(okFun, cancelFun) {
 		return Modal.confirm({
 			content: '确认删除选中记录？',
-			icon: AutoeeUtil.getIcon('ExclamationCircleOutlined'),
-			// icon: AutoeeIcon({ icon: 'ExclamationCircleOutlined' }),
+			icon: LocalUtil.getIcon('ExclamationCircleOutlined'),
+			// icon: LocalIcon({ icon: 'ExclamationCircleOutlined' }),
 			// icon: createVNode(ExclamationCircleOutlined),
 			onOk() {
 				okFun();
@@ -223,8 +223,8 @@ const AutoeeUtil = {
 	confirmCleanAllData: function(okFun, cancelFun) {
 		return Modal.confirm({
 			content: '确认清空全部记录？',
-			icon: AutoeeUtil.getIcon('ExclamationCircleOutlined'),
-			// icon: AutoeeIcon({ icon: 'ExclamationCircleOutlined' }),
+			icon: LocalUtil.getIcon('ExclamationCircleOutlined'),
+			// icon: LocalIcon({ icon: 'ExclamationCircleOutlined' }),
 			// icon: createVNode(ExclamationCircleOutlined),
 			onOk() {
 				okFun();
@@ -238,8 +238,8 @@ const AutoeeUtil = {
 	confirmOperate: function(operateName, okFun, cancelFun) {
 		return Modal.confirm({
 			content: '确认进行【' + operateName + '】操作吗？',
-			icon: AutoeeUtil.getIcon('ExclamationCircleOutlined'),
-			// icon: AutoeeIcon({ icon: 'ExclamationCircleOutlined' }),
+			icon: LocalUtil.getIcon('ExclamationCircleOutlined'),
+			// icon: LocalIcon({ icon: 'ExclamationCircleOutlined' }),
 			// icon: createVNode(ExclamationCircleOutlined),
 			onOk() {
 				okFun();
@@ -563,7 +563,7 @@ const AutoeeUtil = {
 	},
 	// 对应若依后端处理方式
 	download(url, params, fileName) {
-		AutoeeUtil.messageInfo('开始下载数据，请稍候...');
+		LocalUtil.messageInfo('开始下载数据，请稍候...');
 		const baseURL =
 			import.meta.env.VITE_API_DOMAIN;
 		request.post(url, params, {
@@ -603,7 +603,7 @@ const AutoeeUtil = {
 			});
 	},
 	// download(url, params) {
-	// 	AutoeeUtil.messageInfo('开始下载数据，请稍候...');
+	// 	LocalUtil.messageInfo('开始下载数据，请稍候...');
 	// 	const baseURL =
 	// 		import.meta.env.VITE_API_DOMAIN;
 	// 	request({
@@ -639,4 +639,4 @@ const AutoeeUtil = {
 	//   saveAs(text, name, opts);
 	// },
 };
-export default AutoeeUtil;
+export default LocalUtil;

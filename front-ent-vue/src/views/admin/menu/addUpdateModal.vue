@@ -68,7 +68,7 @@
             <a-form-item name="icon" label="菜单图标" :rules="[{}]">
               <a-input v-model:value="menuAddUpdateForm.data.icon" :maxlength="30" placeholder="请填写菜单图标">
                 <template #addonBefore>
-                  <AutoeeIcon :icon="menuAddUpdateForm.data.icon" />
+                  <LocalIcon :icon="menuAddUpdateForm.data.icon" />
                 </template>
               </a-input>
             </a-form-item>
@@ -85,11 +85,11 @@
 </template>
 <script setup>
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { listMenu as getMenuTreeselect, getMenu, addMenu, updateMenu } from '@/api/admin/menu';
 import { message } from 'ant-design-vue';
-import { handleTree } from '@/utils/ruoyi.js';
-import { AutoeeIcon } from '@/utils/AutoeeIcon.js';
+import { handleTree } from '@/utils/common';
+import { LocalIcon } from '@/utils/LocalIcon.js';
 
 // 父页面公用数据
 const fatherPageData = defineProps({
@@ -114,7 +114,7 @@ const menuAddUpdateFormRef = ref();
 const menuAddUpdateForm = reactive({ data: { isFrame: '1', visible: '0', status: '0' } });
 // 重置Form
 const resetMenuAddUpdateForm = () => {
-  AutoeeUtil.resetFormFieldsToEmpty(menuAddUpdateForm.data);
+  LocalUtil.resetFormFieldsToEmpty(menuAddUpdateForm.data);
 };
 
 // 打开新增窗口
@@ -158,7 +158,7 @@ const clickModalOk = (e) => {
           resetMenuAddUpdateForm();
           // 调用父页面刷新方法
           pageEmit("refreshFatherPageTable");
-          AutoeeUtil.messageSuccess('新增操作成功。');
+          LocalUtil.messageSuccess('新增操作成功。');
         });
       } else if (pageData.operateType === 'update') {
         updateMenu(menuAddUpdateForm.data).then((res) => {
@@ -166,7 +166,7 @@ const clickModalOk = (e) => {
           resetMenuAddUpdateForm();
           // 调用父页面刷新方法
           pageEmit("refreshFatherPageTable");
-          AutoeeUtil.messageSuccess('修改操作成功。');
+          LocalUtil.messageSuccess('修改操作成功。');
         });
       }
     })

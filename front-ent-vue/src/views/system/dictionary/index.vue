@@ -24,28 +24,28 @@
 									</a-form-item>
 								</a-col>
 							</a-row>
-							<a-row :gutter="24" class="autoee-button-row">
+							<a-row :gutter="24" class="frame-button-row">
 								<a-col :span="12" style="text-align: left">
 									<a-button type="primary" @click="openTypeAddModal()"
 										v-hasPermi="['system:dict:add']">
-										<AutoeeIcon icon="plus-outlined" />新增
+										<LocalIcon icon="plus-outlined" />新增
 									</a-button>
 									<a-button type="primary" danger @click="clickDeleteType()"
 										:disabled="typeTableData.selectedRowKeys.length <= 0"
 										v-hasPermi="['system:dict:remove']">
-										<AutoeeIcon icon="delete-outlined" />删除
+										<LocalIcon icon="delete-outlined" />删除
 									</a-button>
 									<a-button type="primary" @click="clickExportType()"
 										v-hasPermi="['system:dict:export']">
-										<AutoeeIcon icon="export-outlined" />导出
+										<LocalIcon icon="export-outlined" />导出
 									</a-button>
 								</a-col>
 								<a-col :span="12" style="text-align: right">
 									<a-button type="primary" @click="queryTypeTableData()">
-										<AutoeeIcon icon="SearchOutlined" />查询
+										<LocalIcon icon="SearchOutlined" />查询
 									</a-button>
 									<a-button @click="resetTypeQueryForm()">
-										<AutoeeIcon icon="redo-outlined" />重置
+										<LocalIcon icon="redo-outlined" />重置
 									</a-button>
 
 								</a-col>
@@ -63,7 +63,7 @@
 								</template>
 								<template v-else-if="column.key === 'status'">
 									<span>
-										{{ AutoeeUtil.getDictLabelByKey(record.status, pageData.sysNormalDisableDict) }}
+										{{ LocalUtil.getDictLabelByKey(record.status, pageData.sysNormalDisableDict) }}
 									</span>
 								</template>
 								<template v-else-if="column.key === 'typeTableOperateCol'">
@@ -109,28 +109,28 @@
 								</a-col>
 							</a-row>
 
-							<a-row :gutter="24" class="autoee-button-row">
+							<a-row :gutter="24" class="frame-button-row">
 								<a-col :span="12" style="text-align: left">
 									<a-button type="primary" @click="openDataAddModal()"
 										v-hasPermi="['system:dict:add']">
-										<AutoeeIcon icon="plus-outlined" />新增
+										<LocalIcon icon="plus-outlined" />新增
 									</a-button>
 									<a-button type="primary" danger @click="clickDeleteData()"
 										:disabled="dataTableData.selectedRowKeys.length <= 0"
 										v-hasPermi="['system:dict:remove']">
-										<AutoeeIcon icon="delete-outlined" />删除
+										<LocalIcon icon="delete-outlined" />删除
 									</a-button>
 									<a-button type="primary" @click="clickExportData()"
 										v-hasPermi="['system:dict:export']">
-										<AutoeeIcon icon="export-outlined" />导出
+										<LocalIcon icon="export-outlined" />导出
 									</a-button>
 								</a-col>
 								<a-col :span="12" style="text-align: right">
 									<a-button type="primary" @click="queryDataTableData()">
-										<AutoeeIcon icon="SearchOutlined" />查询
+										<LocalIcon icon="SearchOutlined" />查询
 									</a-button>
 									<a-button @click="resetDataQueryForm()">
-										<AutoeeIcon icon="redo-outlined" />重置
+										<LocalIcon icon="redo-outlined" />重置
 									</a-button>
 								</a-col>
 							</a-row>
@@ -147,7 +147,7 @@
 								</template>
 								<template v-else-if="column.key === 'status'">
 									<span>
-										{{ AutoeeUtil.getDictLabelByKey(record.status, pageData.sysNormalDisableDict) }}
+										{{ LocalUtil.getDictLabelByKey(record.status, pageData.sysNormalDisableDict) }}
 									</span>
 								</template>
 								<template v-else-if="column.key === 'dataTableOperateCol'">
@@ -199,9 +199,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -213,7 +213,7 @@
 		activeKey: ['1', '2']
 	});
 
-	AutoeeUtil.getDictsByType('sys_normal_disable').then((res) => {
+	LocalUtil.getDictsByType('sys_normal_disable').then((res) => {
 		pageData.sysNormalDisableDict = res;
 	});
 
@@ -256,10 +256,10 @@
 
 	// 点击删除
 	const clickDeleteType = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delType(typeTableData.selectedRowKeys).then((res) => {
 				typeTableData.selectedRowKeys = [];
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				queryTypeTableData();
 			});
 		});
@@ -267,7 +267,7 @@
 
 	// 点击导出
 	const clickExportType = () => {
-		AutoeeUtil.download('api/system/dictionary/type/export', queryTypeForm.data, "字典类型_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+		LocalUtil.download('api/system/dictionary/type/export', queryTypeForm.data, "字典类型_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 	};
 
 	// 列表数据
@@ -315,14 +315,14 @@
 	// 查询列表数据方法
 	const queryTypeTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFuncV2(listType(queryTypeForm.data), typeTableData);
+		LocalUtil.getTableDataByQueryFuncV2(listType(queryTypeForm.data), typeTableData);
 	}
 
 	// 初始化查询列表数据
 	queryTypeTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const typeTablePagination = computed(() => AutoeeUtil.createTablePaginationV2(typeTableData, queryTypeForm));
+	const typeTablePagination = computed(() => LocalUtil.createTablePaginationV2(typeTableData, queryTypeForm));
 
 	// 手动翻页方法
 	const typeTableHandChangePage = (page, filters, sorter) => {
@@ -368,7 +368,7 @@
 		if (queryDataForm.data.dictType) {
 			dataAddUpdateModalRef.value.openAddModal(queryDataForm.data.dictType);
 		} else {
-			AutoeeUtil.messageWarn('请先选择左侧字典类型，再进行新增字典数据！');
+			LocalUtil.messageWarn('请先选择左侧字典类型，再进行新增字典数据！');
 		}
 	};
 
@@ -385,10 +385,10 @@
 
 	// 点击删除
 	const clickDeleteData = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delData(dataTableData.selectedRowKeys).then((res) => {
 				dataTableData.selectedRowKeys = [];
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				queryDataTableData();
 			});
 		});
@@ -396,7 +396,7 @@
 
 	// 点击导出
 	const clickExportData = () => {
-		AutoeeUtil.download('api/system/dictionary/data/export', queryDataForm.data, "字典值_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
+		LocalUtil.download('api/system/dictionary/data/export', queryDataForm.data, "字典值_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx");
 	};
 
 	// 列表数据
@@ -455,14 +455,14 @@
 	// 查询列表数据方法
 	const queryDataTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFuncV2(listData(queryDataForm.data), dataTableData);
+		LocalUtil.getTableDataByQueryFuncV2(listData(queryDataForm.data), dataTableData);
 	}
 
 	// 初始化查询列表数据
 	queryDataTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const dataTablePagination = computed(() => AutoeeUtil.createTablePaginationV2(dataTableData, queryDataForm));
+	const dataTablePagination = computed(() => LocalUtil.createTablePaginationV2(dataTableData, queryDataForm));
 
 	// 手动翻页方法
 	const dataTableHandChangePage = (page, filters, sorter) => {

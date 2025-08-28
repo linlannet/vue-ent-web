@@ -51,20 +51,20 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
-					<!-- <a-button type="primary" @click="openAddModal()" v-hasPermi="['monitor:loginlog:add']"><AutoeeIcon icon="plus-outlined" />新增</a-button>
-          <a-button type="primary" danger @click="clickDelete()" :disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['monitor:loginlog:remove']"><AutoeeIcon icon="delete-outlined" />删除</a-button> -->
+					<!-- <a-button type="primary" @click="openAddModal()" v-hasPermi="['monitor:loginlog:add']"><LocalIcon icon="plus-outlined" />新增</a-button>
+          <a-button type="primary" danger @click="clickDelete()" :disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['monitor:loginlog:remove']"><LocalIcon icon="delete-outlined" />删除</a-button> -->
 					<a-button type="primary" @click="clickExport()" v-hasPermi="['monitor:loginlog:export']">
-						<AutoeeIcon icon="export-outlined" />导出
+						<LocalIcon icon="export-outlined" />导出
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="queryTableData()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -80,7 +80,7 @@
 				</template>
 				<template v-else-if="column.key === 'status'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.status , pageDataObj.sysCommonStatusDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.status , pageDataObj.sysCommonStatusDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'loginlogTableOperateCol'">
@@ -113,9 +113,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -126,7 +126,7 @@
 		sysCommonStatusDict: [],
 	});
 
-	AutoeeUtil.getDictsByType('sys_common_status').then((res) => {
+	LocalUtil.getDictsByType('sys_common_status').then((res) => {
 		pageDataObj.sysCommonStatusDict = res;
 	});
 
@@ -219,14 +219,14 @@
 	// 查询列表数据方法
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFuncV2(list(queryFormObj.data), tableObj);
+		LocalUtil.getTableDataByQueryFuncV2(list(queryFormObj.data), tableObj);
 	}
 
 	// 初始化查询列表数据
 	queryTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {
@@ -259,9 +259,9 @@
 
 	// 点击删除
 	const clickDelete = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delLoginlog(tableObj.selectedRowKeys).then((res) => {
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				queryTableData();
 			});
 		});
@@ -272,7 +272,7 @@
 		let exportUrl = 'monitor/loginlog/export';
 		let moduleName = "登陆日志";
 		let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
-		AutoeeUtil.download(exportUrl, queryFormObj.data, exportFileName);
+		LocalUtil.download(exportUrl, queryFormObj.data, exportFileName);
 	};
 </script>
 <style lang="less"></style>

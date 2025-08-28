@@ -27,22 +27,22 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
 					<a-button type="primary" @click="openImportTablesModal()">
-						<AutoeeIcon icon="plus-outlined" />导入表
+						<LocalIcon icon="plus-outlined" />导入表
 					</a-button>
 					<a-button type="primary" danger @click="clickDelete()"
 						:disabled="tableObj.selectedRowKeys.length <= 0">
-						<AutoeeIcon icon="delete-outlined" />删除
+						<LocalIcon icon="delete-outlined" />删除
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="queryTableData()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -59,16 +59,16 @@
 				<template v-else-if="column.key === 'status'">
 					<span>
 						<a-tag v-if="record.status === '0'" color="green" style="width: 50px; text-align: center">
-							{{ AutoeeUtil.getDictLabelByKey(record.status, pageDataObj.statusDict) }}
+							{{ LocalUtil.getDictLabelByKey(record.status, pageDataObj.statusDict) }}
 						</a-tag>
 						<a-tag v-else-if="record.status === '1'" color="red" style="width: 50px; text-align: center">
-							{{ AutoeeUtil.getDictLabelByKey(record.status, pageDataObj.statusDict) }}
+							{{ LocalUtil.getDictLabelByKey(record.status, pageDataObj.statusDict) }}
 						</a-tag>
 					</span>
 				</template>
 				<template v-else-if="column.key === 'sex'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.sex, pageDataObj.sexDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.sex, pageDataObj.sexDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'operateCol'">
@@ -110,10 +110,10 @@
 		reactive,
 		ref
 	} from 'vue';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -127,13 +127,13 @@ import moment from 'moment';
 		postDict: [],
 		roleDict: [],
 	});
-	AutoeeUtil.getDictsByType('sys_user_sex').then((res) => {
+	LocalUtil.getDictsByType('sys_user_sex').then((res) => {
 		pageDataObj.sexDict = res;
 	});
-	AutoeeUtil.getDeptTreeData().then((res) => {
+	LocalUtil.getDeptTreeData().then((res) => {
 		pageDataObj.deptTreeData = res.data;
 	});
-	AutoeeUtil.getDictsByType('sys_normal_disable').then((res) => {
+	LocalUtil.getDictsByType('sys_normal_disable').then((res) => {
 		pageDataObj.statusDict = res;
 	});
 
@@ -223,14 +223,14 @@ import moment from 'moment';
 	// 查询列表数据
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFuncV2(listTable(queryFormObj.data),tableObj);
+		LocalUtil.getTableDataByQueryFuncV2(listTable(queryFormObj.data),tableObj);
 	}
 
 	// 默认查询列表数据
 	queryTableData();
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {
 		queryFormObj.data.limit = page.limit;
@@ -269,19 +269,19 @@ import moment from 'moment';
 
 		if (record.genType === '1') {
 			genCode(record.tableName).then((response) => {
-				AutoeeUtil.messageSuccess('成功生成到自定义路径：' + record.genPath);
+				LocalUtil.messageSuccess('成功生成到自定义路径：' + record.genPath);
 			});
 		} else {
-			AutoeeUtil.zip('/api/tool/gen/batchGenCode?tables=' + tableNames, '表[' + tableNames + ']代码文件.zip');
+			LocalUtil.zip('/api/tool/gen/batchGenCode?tables=' + tableNames, '表[' + tableNames + ']代码文件.zip');
 		}
 	};
 
 	// 点击删除
 	const clickDelete = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delTable(tableObj.selectedRowKeys).then((res) => {
 				tableObj.selectedRowKeys = [];
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				 queryTableData();
 			});
 		});

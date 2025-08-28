@@ -25,7 +25,7 @@
 </template>
 <script setup>
 	import {reactive, ref} from 'vue';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {getConfig, addConfig, updateConfig} from "@/api/system/config";
 	import {message} from 'ant-design-vue';
 
@@ -49,7 +49,7 @@
 	const addUpdateFormObj = reactive({data: {}});
 	// 重置Form
 	const resetAddUpdateForm = () => {
-		AutoeeUtil.resetFormFieldsToEmpty(addUpdateFormObj.data);
+		LocalUtil.resetFormFieldsToEmpty(addUpdateFormObj.data);
 	};
 
 	// 打开新增窗口
@@ -80,7 +80,7 @@
 						resetAddUpdateForm();
 						// 调用父页面刷新方法
 						pageEmit("refreshFatherPageTable");
-						AutoeeUtil.messageSuccess('新增操作成功。');
+						LocalUtil.messageSuccess('新增操作成功。');
 					});
 				} else if (pageDataObj.operateType === 'update') {
 					updateConfig(addUpdateFormObj.data).then((res) => {
@@ -88,7 +88,7 @@
 						resetAddUpdateForm();
 						// 调用父页面刷新方法
 						pageEmit("refreshFatherPageTable");
-						AutoeeUtil.messageSuccess('修改操作成功。');
+						LocalUtil.messageSuccess('修改操作成功。');
 					});
 				}
 			}).catch((info) => {

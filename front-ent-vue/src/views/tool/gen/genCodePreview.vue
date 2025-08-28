@@ -17,7 +17,7 @@
 
 <script setup>
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { previewTable } from '@/api/tool/gen';
 
 // 当前页面使用的数据
@@ -34,7 +34,7 @@ const genBasicInfoFormRef = ref();
 const genBasicInfoForm = reactive({ visible: false, data: {} });
 // 重置genBasicInfoForm
 const resetgenBasicInfoForm = () => {
-  AutoeeUtil.resetFormFieldsToEmpty(genBasicInfoForm.data);
+  LocalUtil.resetFormFieldsToEmpty(genBasicInfoForm.data);
   // 值为数组时，特殊处理下
   // genBasicInfoForm.data.positionIds = [];
   // genBasicInfoForm.data.roleIds = [];

@@ -4,7 +4,7 @@
 			<template #footer>
 				<a-button @click="pageDataObj.visible = false">关闭</a-button>
 			</template>
-			<a-form class="autoee-detail-page" ref="detailFormRef" name="detailFormObj" :model="detailFormObj.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+			<a-form class="frame-detail-page" ref="detailFormRef" name="detailFormObj" :model="detailFormObj.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
 				<a-row :gutter="24">
 					<a-col span="12">
 						<a-form-item name="noticeTitle" label="公告标题">
@@ -13,7 +13,7 @@
 					</a-col>
 					<a-col span="12">
 						<a-form-item name="noticeType" label="公告类型">
-							<span>{{ AutoeeUtil.getDictLabelByKey(detailFormObj.data.noticeType, fatherPageDataObj.sysNoticeTypeDict) }}</span>
+							<span>{{ LocalUtil.getDictLabelByKey(detailFormObj.data.noticeType, fatherPageDataObj.sysNoticeTypeDict) }}</span>
 						</a-form-item>
 					</a-col>
 					<a-col span="12">
@@ -22,7 +22,7 @@
 					</a-col>
 					<a-col span="12">
 						<a-form-item name="status" label="公告状态">
-							<span>{{ AutoeeUtil.getDictLabelByKey(detailFormObj.data.status, fatherPageDataObj.sysNoticeStatusDict) }}</span>
+							<span>{{ LocalUtil.getDictLabelByKey(detailFormObj.data.status, fatherPageDataObj.sysNoticeStatusDict) }}</span>
 						</a-form-item>
 					</a-col>
 					<a-col span="12">
@@ -39,7 +39,7 @@
 <script setup>
 	import {getNotice} from "@/api/admin/notice";
 	import {reactive, ref} from 'vue';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 
 	// 父页面公用数据
 	const fatherPageDataObj = defineProps({

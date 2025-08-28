@@ -18,28 +18,28 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
 					<a-button type="primary" @click="openAddModal()" v-hasPermi="['system:notice:add']">
-						<AutoeeIcon icon="plus-outlined"/>
+						<LocalIcon icon="plus-outlined"/>
 						新增
 					</a-button>
 					<a-button type="primary" danger @click="clickDelete()" :disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['system:notice:remove']">
-						<AutoeeIcon icon="delete-outlined"/>
+						<LocalIcon icon="delete-outlined"/>
 						删除
 					</a-button>
 					<a-button type="primary" @click="clickExport()" v-hasPermi="['system:notice:export']">
-						<AutoeeIcon icon="export-outlined"/>
+						<LocalIcon icon="export-outlined"/>
 						导出
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="queryTableData()">
-						<AutoeeIcon icon="SearchOutlined"/>
+						<LocalIcon icon="SearchOutlined"/>
 						查询
 					</a-button>
 					<a-button @click="resetQueryForm()">
-						<AutoeeIcon icon="redo-outlined"/>
+						<LocalIcon icon="redo-outlined"/>
 						重置
 					</a-button>
 				</a-col>
@@ -64,12 +64,12 @@
 				</template>
 				<template v-else-if="column.key === 'noticeType'">
           			<span>
-            			{{ AutoeeUtil.getDictLabelByKey(record.noticeType , pageDataObj.sysNoticeTypeDict) }}
+            			{{ LocalUtil.getDictLabelByKey(record.noticeType , pageDataObj.sysNoticeTypeDict) }}
           			</span>
 				</template>
 				<template v-else-if="column.key === 'status'">
           			<span>
-            			{{ AutoeeUtil.getDictLabelByKey(record.status , pageDataObj.sysNoticeStatusDict) }}
+            			{{ LocalUtil.getDictLabelByKey(record.status , pageDataObj.sysNoticeStatusDict) }}
           			</span>
 				</template>
 				<template v-else-if="column.key === 'noticeTableOperateCol'">
@@ -98,8 +98,8 @@
 	import AddUpdateModal from './addUpdateModal.vue';
 	import DetailModal from './detailModal.vue';
 	import {computed, reactive, ref} from 'vue';
-	import {AutoeeIcon} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+	import {LocalIcon} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {message} from 'ant-design-vue';
 	import moment from 'moment';
 
@@ -109,10 +109,10 @@
     sysNoticeStatusDict: [],
 	});
 
-	AutoeeUtil.getDictsByType('PUBLIC_NOTICE_TYPE').then((res) => {
+	LocalUtil.getDictsByType('PUBLIC_NOTICE_TYPE').then((res) => {
 		pageDataObj.sysNoticeTypeDict = res;
 	});
-	AutoeeUtil.getDictsByType('PUBLIC_NOTICE_STATUS').then((res) => {
+	LocalUtil.getDictsByType('PUBLIC_NOTICE_STATUS').then((res) => {
 		pageDataObj.sysNoticeStatusDict = res;
 	});
 
@@ -185,14 +185,14 @@
 	// 查询列表数据方法
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableDataByQueryFuncV2(listNotice(queryFormObj.data), tableObj);
+		LocalUtil.getTableDataByQueryFuncV2(listNotice(queryFormObj.data), tableObj);
 	}
 
 	// 初始化查询列表数据
 	queryTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {
@@ -225,9 +225,9 @@
 
 	// 点击删除
 	const clickDelete = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delNotice(tableObj.selectedRowKeys).then((res) => {
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				queryTableData();
 			});
 		});
@@ -238,7 +238,7 @@
 		let exportUrl = 'api/admin/notice/export';
 		let moduleName = "通知公告";
 		let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
-		AutoeeUtil.download(exportUrl, queryFormObj.data, exportFileName);
+		LocalUtil.download(exportUrl, queryFormObj.data, exportFileName);
 	};
 
 </script>

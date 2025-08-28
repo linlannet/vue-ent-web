@@ -4,7 +4,7 @@
       <template #footer>
         <a-button @click="pageData.visible = false">关闭</a-button>
       </template>
-      <a-form class="autoee-detail-page" ref="jobDetailFormRef" name="jobDetailForm" :model="jobDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
+      <a-form class="frame-detail-page" ref="jobDetailFormRef" name="jobDetailForm" :model="jobDetailForm.data" :labelCol="{ span: 8 }" :wrapperCol="{ span: 14 }">
         <a-row :gutter="24">
           <a-col span="12">
             <a-form-item name="jobId" label="任务ID">
@@ -18,7 +18,7 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="jobGroup" label="任务组名">
-              <span>{{ AutoeeUtil.getDictLabelByKey(jobDetailForm.data.jobGroup, fatherPageData.jobGroupDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(jobDetailForm.data.jobGroup, fatherPageData.jobGroupDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -33,17 +33,17 @@
           </a-col>
           <a-col span="12">
             <a-form-item name="misfirePolicy" label="计划执行错误策略">
-              <span>{{ AutoeeUtil.getDictLabelByKey(jobDetailForm.data.misfirePolicy, fatherPageData.misfirePolicyDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(jobDetailForm.data.misfirePolicy, fatherPageData.misfirePolicyDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
             <a-form-item name="concurrent" label="是否并发执行">
-              <span>{{ AutoeeUtil.getDictLabelByKey(jobDetailForm.data.concurrent, fatherPageData.sysYesNoDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(jobDetailForm.data.concurrent, fatherPageData.sysYesNoDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
             <a-form-item name="status" label="状态">
-              <span>{{ AutoeeUtil.getDictLabelByKey(jobDetailForm.data.status, fatherPageData.sysJobStatusDict) }}</span>
+              <span>{{ LocalUtil.getDictLabelByKey(jobDetailForm.data.status, fatherPageData.sysJobStatusDict) }}</span>
             </a-form-item>
           </a-col>
           <a-col span="12">
@@ -60,7 +60,7 @@
 <script setup>
 import { getJob } from '@/api/monitor/job';
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 
 // 父页面公用数据
 const fatherPageData = defineProps({

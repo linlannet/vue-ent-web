@@ -5,9 +5,9 @@ import errorCode from '/src/utils/errorCode';
 import { notification } from 'ant-design-vue';
 import { h, defineComponent } from 'vue';
 import { Modal } from 'ant-design-vue';
-import { AutoeeIcon } from '@/utils/AutoeeIcon.js';
-import { tansParams, blobValidate } from '@/utils/ruoyi';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import { LocalIcon } from '@/utils/LocalIcon.js';
+import { tansParams, blobValidate } from '@/utils/common';
+import LocalUtil from '@/utils/LocalUtil.js';
 
 axios.defaults.headers['Content-Type'] = 'application/json;charset=utf-8';
 // 创建axios实例
@@ -75,7 +75,7 @@ service.interceptors.response.use(
         if (code === 401) {
             Modal.warning({
                 content: '登录状态已过期，请重新登录！',
-                // icon: AutoeeIcon({ icon: 'ExclamationCircleOutlined' }),
+                // icon: LocalIcon({ icon: 'ExclamationCircleOutlined' }),
                 // icon: createVNode(ExclamationCircleOutlined),
                 okText: '确定',
                 onOk() {
@@ -132,7 +132,7 @@ service.interceptors.response.use(
 
 // 通用下载方法
 export function download(url, params, filename) {
-    AutoeeUtil.messageInfo('开始下载数据，请稍候...');
+    LocalUtil.messageInfo('开始下载数据，请稍候...');
     return service
         .get(url, params, {
             transformRequest: [

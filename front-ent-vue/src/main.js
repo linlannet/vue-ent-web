@@ -54,7 +54,7 @@ app.use(vueStore).use(plugins).use(vueRouter).use(Antd).use(directive).use(VueHi
 }).use(pinia).mount('#app');
 
 import * as echarts from "echarts";
-import { parseTime, resetForm, addDateRange, selectDictLabel, selectDictLabels, handleTree } from '@/utils/ruoyi.js';
+import { parseTime, resetForm, addDateRange, selectDictLabel, selectDictLabels, handleTree } from '@/utils/common';
 app.config.globalProperties.resetForm = resetForm
 app.config.globalProperties.parseTime = parseTime
 app.config.globalProperties.$echarts = echarts

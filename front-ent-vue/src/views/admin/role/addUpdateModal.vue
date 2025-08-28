@@ -58,9 +58,9 @@
 </template>
 <script setup>
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { listMenu as getMenuTreeselect } from '@/api/admin/menu';
-import { handleTree } from '@/utils/ruoyi.js';
+import { handleTree } from '@/utils/common';
 import { listRole, getRole, delRole, addRole, updateRole, dataScope, changeRoleStatus } from '@/api/admin/role';
 import { message } from 'ant-design-vue';
 import { treeselect as menuTreeselect, roleMenuTreeselect } from '@/api/admin/menu';
@@ -89,7 +89,7 @@ const roleAddUpdateFormRef = ref();
 const roleAddUpdateForm = reactive({ data: { checkedMenuIds: [], menuIds: [], deptIds: [], menuCheckStrictly: 'true' } });
 // 重置Form
 const resetRoleAddUpdateForm = () => {
-  AutoeeUtil.resetFormFieldsToEmpty(roleAddUpdateForm.data);
+  LocalUtil.resetFormFieldsToEmpty(roleAddUpdateForm.data);
 };
 
 // 打开新增窗口
@@ -139,7 +139,7 @@ const clickModalOk = (e) => {
             resetRoleAddUpdateForm();
 		    // 调用父页面刷新方法
 		    pageEmit("refreshFatherPageTable");
-            AutoeeUtil.messageSuccess('新增操作成功。');
+            LocalUtil.messageSuccess('新增操作成功。');
           });
         });
       } else if (pageData.operateType === 'update') {
@@ -151,7 +151,7 @@ const clickModalOk = (e) => {
             resetRoleAddUpdateForm();
             // 调用父页面刷新方法
             pageEmit("refreshFatherPageTable");
-            AutoeeUtil.messageSuccess('修改操作成功。');
+            LocalUtil.messageSuccess('修改操作成功。');
           });
         });
       }

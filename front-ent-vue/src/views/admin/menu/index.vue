@@ -9,22 +9,22 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
 					<a-button type="primary" @click="openMenuAddModal()" v-hasPermi="['system:menu:add']">
-						<AutoeeIcon icon="plus-outlined" />新增
+						<LocalIcon icon="plus-outlined" />新增
 					</a-button>
 					<a-button type="primary" danger @click="clickDeleteMenu()"
 						:disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['system:menu:remove']">
-						<AutoeeIcon icon="delete-outlined" />删除
+						<LocalIcon icon="delete-outlined" />删除
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="queryTableData()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -40,22 +40,22 @@
 				</template>
 				<template v-else-if="column.key === 'visible'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.visible, pageData.sysShowHideDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.visible, pageData.sysShowHideDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'menuType'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.menuType, pageData.menuTypeDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.menuType, pageData.menuTypeDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'menuName'">
 					<span>
-						<AutoeeIcon :icon="record.icon" style="color: blue; padding-right: 10px" />{{ record.menuName }}
+						<LocalIcon :icon="record.icon" style="color: blue; padding-right: 10px" />{{ record.menuName }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'status'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.status, pageData.sysNormalDisableDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.status, pageData.sysNormalDisableDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'menuTableOperateCol'">
@@ -96,9 +96,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -112,7 +112,7 @@ import moment from 'moment';
 		menuTypeDict: [],
 	});
 
-	// AutoeeUtil.getDictsByType('sys_yes_no').then((res) => {
+	// LocalUtil.getDictsByType('sys_yes_no').then((res) => {
 	//   pageData.sysYesNoDict = res;
 	// });
 	pageData.sysYesNoDict = [{
@@ -124,10 +124,10 @@ import moment from 'moment';
 			label: '否'
 		},
 	];
-	AutoeeUtil.getDictsByType('sys_show_hide').then((res) => {
+	LocalUtil.getDictsByType('sys_show_hide').then((res) => {
 		pageData.sysShowHideDict = res;
 	});
-	AutoeeUtil.getDictsByType('sys_disabled_enabled').then((res) => {
+	LocalUtil.getDictsByType('sys_disabled_enabled').then((res) => {
 		pageData.sysNormalDisableDict = res;
 	});
 	pageData.menuTypeDict = [{
@@ -183,10 +183,10 @@ import moment from 'moment';
 
 	// 点击删除
 	const clickDeleteMenu = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delMenu(tableObj.selectedRowKeys).then((res) => {
 				tableObj.selectedRowKeys = [];
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				queryTableData();
 			});
 		});
@@ -263,14 +263,14 @@ import moment from 'moment';
 	// 表格支持树形数据的展示，当数据中有 children 字段时会自动展示为树形表格，如果不需要或配置为其他字段可以用 childrenColumnName 进行配置。 可以通过设置 indentSize 以控制每一层的缩进宽度。
 	const queryTableData = () => {
 		// 转为树形结构：调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableTreeByQueryFuncV2(listMenu(queryFormObj.data), tableObj, "menuId");
+		LocalUtil.getTableTreeByQueryFuncV2(listMenu(queryFormObj.data), tableObj, "menuId");
 	}
 
 	// 初始化查询列表数据
 	queryTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {

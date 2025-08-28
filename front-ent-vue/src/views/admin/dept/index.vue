@@ -15,22 +15,22 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
 					<a-button type="primary" @click="openDeptAddModal()" v-hasPermi="['system:dept:add']">
-						<AutoeeIcon icon="plus-outlined" />新增
+						<LocalIcon icon="plus-outlined" />新增
 					</a-button>
 					<a-button type="primary" danger @click="clickDeleteDept()"
 						:disabled="tableObj.selectedRowKeys.length <= 0" v-hasPermi="['system:dept:remove']">
-						<AutoeeIcon icon="delete-outlined" />删除
+						<LocalIcon icon="delete-outlined" />删除
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="queryTableData()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -46,7 +46,7 @@
 				</template>
 				<template v-else-if="column.key === 'status'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.status, pageData.statusDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.status, pageData.statusDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'deptTableOperateCol'">
@@ -83,9 +83,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import {
 		message
 	} from 'ant-design-vue';
@@ -97,11 +97,11 @@ import moment from 'moment';
 		deptTreeData: [],
 	});
 
-	AutoeeUtil.getDictsByType('sys_normal_disable').then((res) => {
+	LocalUtil.getDictsByType('sys_normal_disable').then((res) => {
 		pageData.statusDict = res;
 	});
 	const querDeptTreeData = () => {
-		AutoeeUtil.getDeptTreeData().then((res) => {
+		LocalUtil.getDeptTreeData().then((res) => {
 			pageData.deptTreeData = res.data;
 			// pageData.deptTreeData.push({ id: 0, label: '无' });
 		});
@@ -147,12 +147,12 @@ import moment from 'moment';
 
 	// 点击删除
 	const clickDeleteDept = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delDept(tableObj.selectedRowKeys).then((res) => {
 				tableObj.selectedRowKeys = [];
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				// 操作后，更新部门下拉列表数据
-				AutoeeUtil.getDeptTreeData().then((res) => {
+				LocalUtil.getDeptTreeData().then((res) => {
 					pageData.deptTreeData = res.data;
 				});
 				deptTablePage.reload();
@@ -215,14 +215,14 @@ import moment from 'moment';
 	// 查询列表数据方法
 	const queryTableData = () => {
 		// 调用后端列表查询方法，通过返回结果设置tableObj.total，tableObj.dataSource，tableObj.loading
-		AutoeeUtil.getTableTreeByQueryFuncV2(listDept(queryFormObj.data), tableObj, 'id');
+		LocalUtil.getTableTreeByQueryFuncV2(listDept(queryFormObj.data), tableObj, 'id');
 	}
 
 	// 初始化查询列表数据
 	queryTableData();
 
 	// 列表翻页工具条：必须通过计算函数每次重新生成
-	const tablePagination = computed(() => AutoeeUtil.createTablePaginationV2(tableObj, queryFormObj));
+	const tablePagination = computed(() => LocalUtil.createTablePaginationV2(tableObj, queryFormObj));
 
 	// 手动翻页方法
 	const tableHandChangePage = (page, filters, sorter) => {

@@ -38,27 +38,27 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<a-row :gutter="24" class="autoee-button-row">
+			<a-row :gutter="24" class="frame-button-row">
 				<a-col :span="12" style="text-align: left">
-					<!-- <a-button type="primary" @click="openCommlogAddModal()" v-hasPermi="['monitor:commlog:add']"><AutoeeIcon icon="plus-outlined" />新增</a-button> -->
+					<!-- <a-button type="primary" @click="openCommlogAddModal()" v-hasPermi="['monitor:commlog:add']"><LocalIcon icon="plus-outlined" />新增</a-button> -->
 					<a-button type="primary" danger @click="clickDeleteCommlog()"
 						:disabled="commlogTableObj.selectedRowKeys.length <= 0" v-hasPermi="['monitor:commlog:remove']">
-						<AutoeeIcon icon="delete-outlined" />删除
+						<LocalIcon icon="delete-outlined" />删除
 					</a-button>
 					<a-button type="primary" danger @click="clickCleanCommlog()"
 						v-hasPermi="['monitor:commlog:remove']">
-						<AutoeeIcon icon="delete-outlined" />清空
+						<LocalIcon icon="delete-outlined" />清空
 					</a-button>
 					<a-button type="primary" @click="clickExport()" v-hasPermi="['monitor:commlog:export']">
-						<AutoeeIcon icon="export-outlined" />导出
+						<LocalIcon icon="export-outlined" />导出
 					</a-button>
 				</a-col>
 				<a-col :span="12" style="text-align: right">
 					<a-button type="primary" @click="queryCommlogList()">
-						<AutoeeIcon icon="SearchOutlined" />查询
+						<LocalIcon icon="SearchOutlined" />查询
 					</a-button>
 					<a-button @click="resetCommlogQueryForm()">
-						<AutoeeIcon icon="redo-outlined" />重置
+						<LocalIcon icon="redo-outlined" />重置
 					</a-button>
 				</a-col>
 			</a-row>
@@ -73,11 +73,11 @@
 					{{ index + 1 }}
 				</template>
 				<template v-else-if="column.key === 'businessType'">
-					<span> {{ AutoeeUtil.getDictLabelByKey(record.businessType, pageData.sysOperTypeDict) }} </span>
+					<span> {{ LocalUtil.getDictLabelByKey(record.businessType, pageData.sysOperTypeDict) }} </span>
 				</template>
 				<template v-else-if="column.key === 'status'">
 					<span>
-						{{ AutoeeUtil.getDictLabelByKey(record.status, pageData.sysCommonStatusDict) }}
+						{{ LocalUtil.getDictLabelByKey(record.status, pageData.sysCommonStatusDict) }}
 					</span>
 				</template>
 				<template v-else-if="column.key === 'commlogTableOperateCol'">
@@ -111,9 +111,9 @@
 		ref
 	} from 'vue';
 	import {
-		AutoeeIcon
-	} from '@/utils/AutoeeIcon.js';
-	import AutoeeUtil from '@/utils/AutoeeUtil.js';
+		LocalIcon
+	} from '@/utils/LocalIcon.js';
+	import LocalUtil from '@/utils/LocalUtil.js';
 	import moment from 'moment';
 
 	// 当前页面使用的数据
@@ -122,10 +122,10 @@
 		sysCommonStatusDict: [],
 	});
 
-	AutoeeUtil.getDictsByType('sys_oper_type').then((res) => {
+	LocalUtil.getDictsByType('sys_oper_type').then((res) => {
 		pageData.sysOperTypeDict = res;
 	});
-	AutoeeUtil.getDictsByType('sys_common_status').then((res) => {
+	LocalUtil.getDictsByType('sys_common_status').then((res) => {
 		pageData.sysCommonStatusDict = res;
 	});
 	// 查询Form
@@ -228,14 +228,14 @@
 	const queryCommlogList = () => {
 		// 调用后端列表查询方法，通过返回结果设置commlogTableObj.total，commlogTableObj.dataSource，commlogTableObj.loading
 		debugger
-    AutoeeUtil.getTableDataByQueryFuncV2(listCommlog(queryCommlogForm.data), commlogTableObj);
+    LocalUtil.getTableDataByQueryFuncV2(listCommlog(queryCommlogForm.data), commlogTableObj);
 	}
 
 	// 默认查询列表数据
 	queryCommlogList();
 
 	// 用户列表翻页工具条：必须通过计算函数每次重新生成
-	const commlogTablePagination = computed(() => AutoeeUtil.createTablePaginationV2(commlogTableObj, queryCommlogForm));
+	const commlogTablePagination = computed(() => LocalUtil.createTablePaginationV2(commlogTableObj, queryCommlogForm));
 
 	// 手动翻页方法
 	const commlogTableHandChangePage = (page, filters, sorter) => {
@@ -270,10 +270,10 @@
 
 	// 点击删除
 	const clickDeleteCommlog = () => {
-		AutoeeUtil.confirmDeleteSelectedData(() => {
+		LocalUtil.confirmDeleteSelectedData(() => {
 			delCommlog(commlogTableObj.selectedRowKeys).then((res) => {
 				commlogTableObj.selectedRowKeys = [];
-				AutoeeUtil.messageSuccess('删除操作成功。');
+				LocalUtil.messageSuccess('删除操作成功。');
 				commlogTablePage.reload();
 			});
 		});
@@ -281,9 +281,9 @@
 
 	// 点击清空
 	const clickCleanCommlog = () => {
-		AutoeeUtil.confirmCleanAllData(() => {
+		LocalUtil.confirmCleanAllData(() => {
 			cleanCommlog().then((res) => {
-				AutoeeUtil.messageSuccess('清空操作成功。');
+				LocalUtil.messageSuccess('清空操作成功。');
 				commlogTablePage.reload();
 			});
 		});
@@ -294,7 +294,7 @@
 		let exportUrl = 'monitor/commlog/export';
 		let moduleName = "操作日志";
 		let exportFileName = moduleName + "_" + moment().format('YYYY-MM-DD_HH-mm-ss') + ".xlsx";
-		AutoeeUtil.download(exportUrl, queryCommlogForm.data, exportFileName);
+		LocalUtil.download(exportUrl, queryCommlogForm.data, exportFileName);
 	};
 </script>
 <style lang="less"></style>

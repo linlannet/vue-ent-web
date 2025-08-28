@@ -55,7 +55,7 @@
 </template>
 <script setup>
 import { reactive, ref } from 'vue';
-import AutoeeUtil from '@/utils/AutoeeUtil.js';
+import LocalUtil from '@/utils/LocalUtil.js';
 import { getJob, addJob, updateJob } from '@/api/monitor/job';
 import { message } from 'ant-design-vue';
 
@@ -82,7 +82,7 @@ const jobAddUpdateFormRef = ref();
 const jobAddUpdateForm = reactive({ data: {} });
 // 重置Form
 const resetJobAddUpdateForm = () => {
-  AutoeeUtil.resetFormFieldsToEmpty(jobAddUpdateForm.data);
+  LocalUtil.resetFormFieldsToEmpty(jobAddUpdateForm.data);
 };
 
 let fatherPageTablePage;
@@ -115,14 +115,14 @@ const clickModalOk = (e) => {
           pageData.visible = false;
           resetJobAddUpdateForm();
           fatherPageTablePage.reload();
-          AutoeeUtil.messageSuccess('新增操作成功。');
+          LocalUtil.messageSuccess('新增操作成功。');
         });
       } else if (pageData.operateType === 'update') {
         updateJob(jobAddUpdateForm.data).then((res) => {
           pageData.visible = false;
           resetJobAddUpdateForm();
           fatherPageTablePage.reload();
-          AutoeeUtil.messageSuccess('修改操作成功。');
+          LocalUtil.messageSuccess('修改操作成功。');
         });
       }
     })

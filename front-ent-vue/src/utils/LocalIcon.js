@@ -4,11 +4,11 @@ import * as $Icon from '@ant-design/icons-vue';
 import { saveAs } from 'file-saver';
 import { getToken } from '@/utils/auth';
 import errorCode from '@/utils/errorCode';
-import { blobValidate } from '@/utils/ruoyi';
+import { blobValidate } from '@/utils/common';
 import { download as commDownload } from '@/utils/request';
 
 // 实现动态加载antd的图标
-export const AutoeeIcon = (props) => {
+export const LocalIcon = (props) => {
   let iconName = props.icon;
   if (iconName) {
     // console.log('iconName=' + iconName);
